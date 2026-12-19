@@ -1,0 +1,2264 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta name="robots" content="noindex, nofollow"
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="vitals">
+  <title>مراجعة اللغة الإنجليزية النهائية — Dr.KING</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Figtree:wght@400;600;700;800&family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      /* Vitals Design Tokens */
+      --background: #ffffff;
+      --surface-container-low: #f1f7f8;
+      --surface-container: #e3f1f3;
+      --surface-container-high: #d5e9ec;
+      --on-surface: #1b2b33;
+      --on-surface-variant: #46585f;
+      --outline: #7b9198;
+      --outline-variant: #d5e3e5;
+      --primary: #0f7c8a;
+      --on-primary: #ffffff;
+      --primary-container: #e3f1f3;
+      --on-primary-container: #0a5560;
+      --secondary: #1d5e3a;
+      --tertiary: #2e7d4f;
+      --error: #b3261e;
+      --on-error: #ffffff;
+      --error-container: #fdecea;
+      --positive: #2e7d4f;
+      --positive-container: #e6f4ec;
+      --warning: #b86e00;
+      --warning-container: #fef5e6;
+      --grammar-red: #b3261e;
+      --grammar-red-bg: #fdf1f0;
+      --focus: #0f7c8a;
+      --watermark-ink: #74b1cf;
+
+      --font-headline: 'Noto Sans Arabic', 'Figtree', sans-serif;
+      --font-body: 'Noto Sans Arabic', 'Atkinson Hyperlegible', sans-serif;
+      --font-en: 'Atkinson Hyperlegible', 'Figtree', sans-serif;
+      --font-label: 'Noto Sans Arabic', 'Figtree', sans-serif;
+
+      --display-size: clamp(1.65rem, 1.3rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.05rem, 0.98rem + 0.25vw, 1.2rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.15vw, 1.02rem);
+      --label-size: 0.78rem;
+
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+      --space-2xl: 3.5rem;
+
+      --rounded: 0.625rem;
+      --rounded-lg: 0.875rem;
+      --rounded-full: 9999px;
+
+      --top-bar: 6px solid var(--primary);
+      --status-bar-width: 4px;
+      --card-border: 1px solid var(--outline-variant);
+      --card-lift: 0 1px 2px rgb(27 43 51 / 0.05), 0 6px 16px rgb(27 43 51 / 0.05);
+
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+    }
+
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --background: #0f1a1f;
+      --surface-container-low: #15242a;
+      --surface-container: #1c2e35;
+      --surface-container-high: #233a43;
+      --on-surface: #e6eff1;
+      --on-surface-variant: #a9bcc2;
+      --outline: #56737d;
+      --outline-variant: #2c4048;
+      --primary: #4fb8c6;
+      --on-primary: #0f1a1f;
+      --primary-container: #18363e;
+      --on-primary-container: #bfe6eb;
+      --secondary: #9fdcb7;
+      --tertiary: #5cbf85;
+      --error: #f2867c;
+      --on-error: #2b0907;
+      --error-container: #381816;
+      --positive: #5cbf85;
+      --positive-container: #153324;
+      --warning: #f0b354;
+      --warning-container: #332610;
+      --grammar-red: #f2867c;
+      --grammar-red-bg: #321817;
+      --focus: #4fb8c6;
+      --watermark-ink: #184d58e0;
+      --card-lift: none;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    /* Mandatory Fixed Tiled Diagonal Watermark */
+    .watermark-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.055;
+      overflow: hidden;
+      user-select: none;
+    }
+    html[data-theme="dark"] .watermark-overlay {
+      opacity: 0.06;
+    }
+    .watermark-overlay svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .page-shell {
+      border-top: var(--top-bar);
+      min-height: 100vh;
+      position: relative;
+      z-index: 1;
+    }
+
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: var(--space-lg);
+    }
+
+    /* Top Bar / Header */
+    .site-header {
+      background: var(--surface-container-low);
+      border-bottom: var(--card-border);
+      padding: var(--space-lg) 0;
+    }
+    .header-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .brand-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 800;
+      line-height: 1.15;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .brand-subtitle {
+      color: var(--on-surface-variant);
+      margin: var(--space-xs) 0 0;
+      font-size: var(--body-size);
+    }
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: var(--space-sm);
+    }
+
+    /* Search & Inputs */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .text-input, .select-input {
+      background: var(--background);
+      color: var(--on-surface);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: 0.55rem 0.85rem;
+      min-height: 44px;
+      font-size: 0.95rem;
+      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .text-input:focus-visible, .select-input:focus-visible, button:focus-visible, a:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0.55rem 1rem;
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover { filter: brightness(1.06); }
+    .btn-outline {
+      background: var(--background);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-outline:hover { background: var(--surface-container-low); }
+    .btn-soft {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .btn-soft:hover { background: var(--surface-container-high); }
+    .btn-sm {
+      min-height: 36px;
+      padding: 0.35rem 0.7rem;
+      font-size: 0.84rem;
+    }
+
+    /* Navigation Tabs */
+    .nav-strip {
+      background: var(--background);
+      border-bottom: var(--card-border);
+    }
+    .nav-tabs {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: var(--space-sm) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .nav-tab {
+      background: transparent;
+      color: var(--on-surface-variant);
+      border: 1px solid transparent;
+      border-bottom: 3px solid transparent;
+      border-radius: var(--rounded) var(--rounded) 0 0;
+      padding: 0.6rem 0.95rem;
+      min-height: 44px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .nav-tab:hover {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+    .nav-tab.active {
+      color: var(--primary);
+      background: var(--surface-container-low);
+      border-bottom-color: var(--primary);
+    }
+
+    /* Cards & Status Accent Bars */
+    .status-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-inline-start: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--card-lift);
+    }
+    .status-card[data-status="ok"] { border-inline-start-color: var(--tertiary); }
+    .status-card[data-status="alert"] { border-inline-start-color: var(--error); }
+    .status-card[data-status="warn"] { border-inline-start-color: var(--warning); }
+
+    .panel {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-lift);
+    }
+    .wash-band {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: 0.25rem 0.7rem;
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .chip[data-status="ok"] {
+      background: var(--positive-container);
+      color: var(--secondary);
+    }
+    .chip[data-status="alert"] {
+      background: var(--error-container);
+      color: var(--error);
+    }
+    .chip[data-status="warn"] {
+      background: var(--warning-container);
+      color: var(--warning);
+    }
+
+    /* Grid Helpers */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .kpi-val {
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+      font-weight: 800;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+      margin: var(--space-xs) 0;
+    }
+
+    /* Bilingual & BiDi */
+    .en {
+      direction: ltr;
+      text-align: left;
+      font-family: var(--font-en);
+      unicode-bidi: isolate;
+    }
+    .ar {
+      direction: rtl;
+      text-align: right;
+    }
+    .bilingual-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-md);
+      padding: var(--space-md);
+      border-bottom: var(--card-border);
+      align-items: start;
+    }
+    .bilingual-row:last-child { border-bottom: none; }
+    .bilingual-row:hover { background: var(--surface-container-low); }
+
+    /* Sub-tabs */
+    .sub-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .sub-tab {
+      min-height: 44px;
+      padding: 0.5rem 1rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .sub-tab.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Flashcards */
+    .flashcard {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .flashcard.mastered {
+      border-inline-start: 4px solid var(--tertiary);
+      background: var(--positive-container);
+    }
+    .flashcard-word {
+      font-family: var(--font-en);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--primary);
+      direction: ltr;
+      text-align: left;
+    }
+    .flashcard-meaning {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .flashcard-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-top: var(--space-xs);
+    }
+
+    /* Interactive Question Cards */
+    .q-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      margin-bottom: var(--space-md);
+    }
+    .q-card.is-grammar {
+      border-inline-start: 4px solid var(--grammar-red);
+      background: var(--grammar-red-bg);
+    }
+    .q-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .opt-btn {
+      min-height: 44px;
+      padding: 0.5rem 1rem;
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .opt-btn:hover { background: var(--surface-container-low); }
+    .opt-btn.correct {
+      background: var(--positive-container);
+      border-color: var(--tertiary);
+      color: var(--secondary);
+    }
+    .opt-btn.wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .q-feedback {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border-inline-start: 4px solid var(--primary);
+      background: var(--surface-container-low);
+    }
+    .q-feedback.ok {
+      border-inline-start-color: var(--tertiary);
+      background: var(--positive-container);
+    }
+    .q-feedback.err {
+      border-inline-start-color: var(--error);
+      background: var(--error-container);
+    }
+    .grammar-explain-box {
+      margin-top: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--background);
+      border: 1px solid var(--grammar-red);
+      color: var(--grammar-red);
+      font-weight: 600;
+    }
+
+    /* Tables */
+    .data-table-wrap { overflow-x: auto; }
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.94rem;
+    }
+    .data-table th, .data-table td {
+      padding: 0.7rem 0.85rem;
+      border-bottom: var(--card-border);
+      text-align: start;
+      vertical-align: top;
+    }
+    .data-table th {
+      background: var(--surface-container-low);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    /* Progress bar */
+    .progress-track {
+      height: 10px;
+      background: var(--surface-container);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      margin-top: var(--space-sm);
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Collapsible Essay Details */
+    details.essay-box {
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      background: var(--background);
+      margin-bottom: var(--space-sm);
+    }
+    details.essay-box summary {
+      cursor: pointer;
+      font-weight: 700;
+      min-height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    /* Mail Box */
+    .mail-paper {
+      background: var(--background);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      font-family: var(--font-en);
+      direction: ltr;
+      text-align: left;
+      line-height: 1.75;
+      white-space: pre-wrap;
+    }
+
+    .section-view { display: none; }
+    .section-view.active { display: block; }
+    .hidden { display: none !important; }
+
+    .site-footer {
+      border-top: var(--card-border);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+      margin-top: var(--space-2xl);
+      text-align: center;
+      color: var(--on-surface-variant);
+    }
+
+    @media (max-width: 720px) {
+      .bilingual-row { grid-template-columns: 1fr; }
+      .container { padding: var(--space-md); }
+      .header-inner { padding: 0 var(--space-md); }
+      .nav-tabs { padding: var(--space-xs) var(--space-md); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Mandatory Fixed Tiled Diagonal Watermark -->
+  <div class="watermark-overlay" aria-hidden="true">
+    <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+      <defs>
+        <pattern id="dr-king-watermark" width="240" height="180" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)">
+          <text x="100" y="95" font-family="Figtree, system-ui, sans-serif" font-size="24" font-weight="800" fill="currentColor" style="color: var(--watermark-ink);">𝐃𝐫.𝐊𝐈𝐍𝐆</text>
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#dr-king-watermark)"></rect>
+    </svg>
+  </div>
+
+  <div class="page-shell">
+    <header class="site-header">
+      <div class="header-inner">
+        <div>
+          <span class="chip">✦ FINAL EXAM STUDY SHEET✦</span>
+          <h1 class="brand-title">مراجعة اللغة الإنجليزية النهائية — English Final Revision</h1>
+          <p class="brand-subtitle">منصة المذاكرة التفاعلية للغة الإنجليزية — إعداد وتنسيق ✦ Dr.KING ✦</p>
+        </div>
+        <div class="header-actions">
+          <div class="field-group">
+            <label for="global-search" class="field-label">بحث شامل (كلمات / أسئلة / قواعد)</label>
+            <input id="global-search" type="search" class="text-input" placeholder="ابحث هنا..." oninput="handleGlobalSearch(this.value)">
+          </div>
+          <button type="button" id="theme-toggle-btn" class="btn btn-outline" onclick="toggleTheme()" aria-label="تبديل الوضع الليلي والنهاري">
+            <span id="theme-icon">🌙</span>
+            <span id="theme-label">الوضع الليلي</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <nav class="nav-strip" aria-label="الأقسام الرئيسية">
+      <div class="nav-tabs" id="main-nav">
+        <button type="button" class="nav-tab active" data-tab="home" onclick="switchMainTab('home')">خريطة المذاكرة</button>
+        <button type="button" class="nav-tab" data-tab="passages" onclick="switchMainTab('passages')">القطع والكلمات (1–5)</button>
+        <button type="button" class="nav-tab" data-tab="grammar" onclick="switchMainTab('grammar')">القواعد (Grammar)</button>
+        <button type="button" class="nav-tab" data-tab="mail" onclick="switchMainTab('mail')">الإيميل الرسمي (Formal Mail)</button>
+        <button type="button" class="nav-tab" data-tab="quizzes" onclick="switchMainTab('quizzes')">الكويزات والميد تيرم</button>
+        <button type="button" class="nav-tab hidden" id="search-nav-tab" data-tab="search" onclick="switchMainTab('search')">نتائج البحث</button>
+      </div>
+    </nav>
+
+    <main class="container">
+      <!-- SECTION 1: HOME / STUDY MAP -->
+      <section id="view-home" class="section-view active">
+        <div class="kpi-grid" style="margin-bottom: var(--space-lg);">
+          <div class="status-card" data-status="ok">
+            <div class="field-label">التقدم الكلي في المذاكرة</div>
+            <div class="kpi-val" id="kpi-total-progress">0%</div>
+            <div class="progress-track"><div class="progress-fill" id="progress-bar-fill" style="width:0%"></div></div>
+            <div class="field-label" id="kpi-progress-sub" style="margin-top:0.4rem;">ابدأ بحل الأسئلة أو حفظ الكلمات</div>
+          </div>
+          <div class="status-card">
+            <div class="field-label">الكلمات المحفوظة (Flashcards)</div>
+            <div class="kpi-val" id="kpi-vocab-count">0 / 242</div>
+            <div class="field-label">كل كلمات وتعبيرات القطع 1 إلى 5</div>
+          </div>
+          <div class="status-card" data-status="ok">
+            <div class="field-label">أسئلة القطع (T/F)</div>
+            <div class="kpi-val" id="kpi-passage-score">0 / 62</div>
+            <div class="field-label">تفاعلي بالتصحيح والشرح</div>
+          </div>
+          <div class="status-card" data-status="alert">
+            <div class="field-label">الكويزات والميد تيرم</div>
+            <div class="kpi-val" id="kpi-exam-score">0 / 60</div>
+            <div class="field-label">Quiz 1 & 2 + Midterm</div>
+          </div>
+        </div>
+
+        <div class="panel" style="margin-bottom: var(--space-lg);">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm); margin-bottom:var(--space-md);">
+            <h2 style="margin:0; font-size:var(--headline-size);">فهرس المحتويات — Table of Contents</h2>
+            <button type="button" class="btn btn-outline btn-sm" id="reset-progress-btn" onclick="resetAllProgress(this)">إعادة ضبط التقدم</button>
+          </div>
+          <div class="card-grid" id="toc-cards"></div>
+        </div>
+
+        <div class="wash-band">
+          <h2 style="margin-top:0; font-size:var(--headline-size);">تنويهات الدكتور الهامة للامتحان (كل التنويهات كاملة)</h2>
+          <div class="card-grid" id="instructor-notes-grid"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: PASSAGES 1-5 -->
+      <section id="view-passages" class="section-view">
+        <div class="sub-tabs" id="passage-subtabs"></div>
+        <div id="passage-content-mount"></div>
+      </section>
+
+      <!-- SECTION 3: GRAMMAR & EXTRA GRAMMAR -->
+      <section id="view-grammar" class="section-view">
+        <div class="sub-tabs">
+          <button type="button" class="sub-tab active" id="gram-tab-main" onclick="switchGrammarMode('main')">القواعد الأساسية (Grammar)</button>
+          <button type="button" class="sub-tab" id="gram-tab-extra" onclick="switchGrammarMode('extra')">قواعد إضافية للفهم (Extra Grammar)</button>
+        </div>
+        <div id="grammar-content-mount"></div>
+      </section>
+
+      <!-- SECTION 4: FORMAL MAIL -->
+      <section id="view-mail" class="section-view">
+        <div class="card-grid" style="margin-bottom:var(--space-lg);">
+          <div class="status-card">
+            <h2 style="margin-top:0;">القالب الثابت للإيميل الرسمي — Formal Mail Template</h2>
+            <div class="mail-paper" id="fixed-template-box"></div>
+            <div style="margin-top:var(--space-sm);">
+              <button type="button" class="btn btn-soft btn-sm" onclick="copyMailBox('fixed-template-box', this)">نسخ القالب الثابت</button>
+            </div>
+          </div>
+
+          <div class="status-card" data-status="warn">
+            <h2 style="margin-top:0;">معلومات ونصائح مهمة في الإيميل</h2>
+            <ul id="mail-notes-list" style="padding-inline-start:1.2rem; margin:0;"></ul>
+          </div>
+        </div>
+
+        <div class="panel" style="margin-bottom:var(--space-lg);">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-md);">
+            <h2 style="margin:0;">النماذج الثلاثة الكاملة (Study / Work / Career)</h2>
+            <button type="button" class="btn btn-outline btn-sm" id="mail-ar-toggle-btn" onclick="toggleMailAr()">إخفاء الترجمة العربية</button>
+          </div>
+          <div class="sub-tabs" id="mail-subtabs"></div>
+          <div class="bilingual-row" style="padding:0; border:none;">
+            <div>
+              <div class="mail-paper" id="sample-mail-en"></div>
+              <div style="margin-top:var(--space-sm); display:flex; gap:var(--space-xs); flex-wrap:wrap;">
+                <button type="button" class="btn btn-primary btn-sm" onclick="copyMailBox('sample-mail-en', this)">نسخ الإيميل بالكامل</button>
+                <button type="button" class="btn btn-soft btn-sm" onclick="speakSampleMail(this)">🔊 استمع للإيميل</button>
+              </div>
+            </div>
+            <div class="wash-band" id="mail-ar-col">
+              <span class="chip" id="mail-ar-label" style="margin-bottom:var(--space-xs);"></span>
+              <div id="mail-ar-text" style="white-space:pre-wrap;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Mail Builder -->
+        <div class="wash-band">
+          <h3 style="margin-top:0;">أداة التدريب التفاعلية على كتابة الإيميل (Formal Mail Builder)</h3>
+          <div class="card-grid" style="align-items:start;">
+            <div style="display:flex; flex-direction:column; gap:var(--space-sm);">
+              <div class="field-group">
+                <label for="mb-title" class="field-label">اللقب (Title)</label>
+                <select id="mb-title" class="select-input" onchange="updateMailBuilder()">
+                  <option value="Dr.">Dr. (دكتور)</option>
+                  <option value="Sir">Sir (حد مهم)</option>
+                  <option value="Miss">Miss (آنسة)</option>
+                  <option value="Mrs">Mrs (مدام)</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="mb-recipient" class="field-label">اسم المرسل إليه (Recipient Name)</label>
+                <input id="mb-recipient" type="text" class="text-input en" value="Ahmed" oninput="updateMailBuilder()">
+              </div>
+              <div class="field-group">
+                <label for="mb-topic" class="field-label">الموضوع (Topic)</label>
+                <select id="mb-topic" class="select-input en" onchange="updateMailBuilder()">
+                  <option value="my study in the hospitality field">my study in the hospitality field</option>
+                  <option value="my work in the hospitality field">my work in the hospitality field</option>
+                  <option value="my future career in the hospitality field">my future career in the hospitality field</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="mb-body" class="field-label">الـ 6 جمل الخاصة بك (بدون اختصارات مثل I'm)</label>
+                <textarea id="mb-body" rows="4" class="text-input en" placeholder="I am studying tourism and hospitality..." oninput="updateMailBuilder()"></textarea>
+              </div>
+              <div class="field-group">
+                <label for="mb-name" class="field-label">الاسم في الخاتمة (اسأل المراقب أولاً)</label>
+                <input id="mb-name" type="text" class="text-input en" value="[a Name]" oninput="updateMailBuilder()">
+              </div>
+            </div>
+            <div>
+              <div class="field-label" style="margin-bottom:var(--space-xs);">المعاينة المباشرة (Live Preview):</div>
+              <div class="mail-paper" id="mb-preview"></div>
+              <button type="button" class="btn btn-primary btn-sm" style="margin-top:var(--space-sm);" onclick="copyMailBox('mb-preview', this)">نسخ الإيميل الجاهز</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: QUIZZES & MIDTERM -->
+      <section id="view-quizzes" class="section-view">
+        <div class="sub-tabs" id="quiz-subtabs">
+          <button type="button" class="sub-tab active" data-qset="quiz1" onclick="switchQuizSet('quiz1')">Quiz 1 (الكويز الأول)</button>
+          <button type="button" class="sub-tab" data-qset="quiz2" onclick="switchQuizSet('quiz2')">Quiz 2 (الكويز الثاني)</button>
+          <button type="button" class="sub-tab" data-qset="midterm" onclick="switchQuizSet('midterm')">Midterm Exam (امتحان الميد تيرم)</button>
+        </div>
+        <div id="quiz-content-mount"></div>
+      </section>
+
+      <!-- SECTION 6: SEARCH RESULTS -->
+      <section id="view-search" class="section-view">
+        <div class="panel">
+          <h2 style="margin-top:0;">نتائج البحث الشامل: <span id="search-query-display"></span></h2>
+          <div id="search-results-mount"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="chip" style="margin-bottom:var(--space-xs);">Prepared by 𝐃𝐫.𝐊𝐈𝐍𝐆</div>
+      <div>بالتوفيق — ✦ 𝐃𝐫.𝐊𝐈𝐍𝐆 ✦</div>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // DATA: 100% VERBATIM FROM English_Final_Revision.pdf
+    // =========================================================================
+
+    const TOC_ITEMS = [
+      { id: `p1`, sec: `Passage 1`, title: `International Tourism — (السياحة الدولية)`, tab: `passages`, sub: 0, badge: `ص 111` },
+      { id: `p2`, sec: `Passage 2`, title: `What are the Different Types of Flights? — (الأنواع المختلفة للرحلات الجوية)`, tab: `passages`, sub: 1, badge: `ص 117` },
+      { id: `p3`, sec: `Passage 3`, title: `Cultural Tourism — (السياحة الثقافية)`, tab: `passages`, sub: 2, badge: `ص 121–124` },
+      { id: `p4`, sec: `Passage 4`, title: `Food and Beverage Department — (قسم الأغذية والمشروبات)`, tab: `passages`, sub: 3, badge: `ص 125–127` },
+      { id: `p5`, sec: `Passage 5 (Extra)`, title: `Ecotourism — (السياحة البيئية للمذاكرة الاحتياطية)`, tab: `passages`, sub: 4, badge: `ص 114 (احتياطي)` },
+      { id: `g1`, sec: `Grammar`, title: `Grammar — (القواعد)`, tab: `grammar`, sub: `main`, badge: `الأساسيات + 8 أزمنة` },
+      { id: `g2`, sec: `Extra Grammar`, title: `Extra Grammar — (أساسيات وقواعد إضافية للفهم)`, tab: `grammar`, sub: `extra`, badge: `9 موضوعات` },
+      { id: `qm`, sec: `Quizzes & Midterm`, title: `Online Quizzes & Midterm Exam — (أسئلة الكويزات والميد تيرم)`, tab: `quizzes`, sub: `quiz1`, badge: `60 سؤال` },
+      { id: `em`, sec: `Essay Question`, title: `How to Write a Formal Mail — (الفورمال ميل : السؤال المقالي)`, tab: `mail`, sub: 0, badge: `3 موضوعات` }
+    ];
+
+    const INSTRUCTOR_NOTES = [
+      { status: `warn`, tag: `القطع والترجمة والمقالي`, text: `تنويه هام: الدكتور مقالش إن في أسئلة مقالي شبه دي هتيجي في الامتحان (في إشارة لأسئلة الترجمة والأسئلة المقالية في القطع 1–4).` },
+      { status: `warn`, tag: `Passage 5 — Ecotourism`, text: `تنويه: قطعة للمذاكرة الاحتياطية 99% مش هتيجي ف الامتحان لأن الدكتور مقالش عليها بس حطيتها احتياطي.` },
+      { status: `alert`, tag: `الجرامر (Grammar)`, text: `تنويه هام: الدكتور مقالش على جرامر معين نذاكره وقال ذاكروا أسئلة الجرامر الي ف الكويزات و الميد تيرم بس (هتلاقوها تحت) — ولكن انا حاطت دة للي حابب يفهم ويذاكر التراكمي و الي خدناه السنادي.` },
+      { status: `info`, tag: `Extra Grammar`, text: `تنويه: الجرامر دة مش من ضمن الأساسيات اللي ممكن تحتاجها للامتحان بس حاطه للي حابب يفهم أكتر.` },
+      { status: `alert`, tag: `الكويزات والميد تيرم`, text: `تنويه: أسألة الكويزات و الميد تيرم كتير منها ملوش علاقة بموضوعات المنهج ف لازم تتحفظ كويس - أسئلة الجرامر هتلاقوها مميزة عن غيرها بـ اللون الأحمر وتحتها شرحها.` },
+      { status: `ok`, tag: `الفورمال ميل (Formal Mail)`, text: `عندنا 3 موضوعات مش هيخرج منهم الامتحان: (Your work, your study, your career). اسمك في آخر الإيميل: ابقوا اسألوا المراقب قبل أي خطوة. متختصرش زي I'm وخليها I am.` }
+    ];
+
+    const PASSAGES = [
+      {
+        id: `p1`,
+        title: `Passage 1: International Tourism`,
+        arTitle: `القطعة الأولى: السياحة الدولية — ص 111`,
+        note: ``,
+        sentences: [
+          { en: `International tourism is tourism that crosses national borders.`, ar: `السياحة الدولية هي السياحة التي تعبر الحدود الوطنية.` },
+          { en: `Globalization has made tourism a popular global leisure activity.`, ar: `وقد جعلت العولمة من السياحة نشاطاً ترفيهياً عالمياً شائعاً.` },
+          { en: `The World Tourism Organization defines tourists as people "traveling to and staying in places outside their usual environment for not more than one consecutive year for leisure, business and other purposes".`, ar: `وتعرّف منظمة السياحة العالمية السياح بأنهم الأشخاص "الذين يسافرون إلى أماكن خارج بيئتهم المعتادة ويقيمون فيها لمدة لا تزيد عن عام متواصل لأغراض الترفيه أو العمل أو أغراض أخرى".` },
+          { en: `The World Health Organization (WHO) estimates that up to 500,000 people are in flight at any one time.`, ar: `وتقدّر منظمة الصحة العالمية (WHO) أن ما يصل إلى 500,000 شخص يكونون على متن الطائرات في أي وقت.` },
+          { en: `In 2010, international tourism reached US$919B, growing 6.5% over 2009, corresponding to an increase in real terms of 4.7%.`, ar: `وفي عام 2010، بلغت إيرادات السياحة الدولية 919 مليار دولار أمريكي، بنمو قدره 6.5% عن عام 2009، أي بزيادة فعلية قدرها 4.7%.` },
+          { en: `In 2010, there were over 940 million international tourist arrivals worldwide.`, ar: `وفي عام 2010، كان هناك أكثر من 940 مليون وافد سياحي دولي حول العالم.` },
+          { en: `By 2016 that number had risen to 1,235 million, producing 1,220 billion USD in destination spending.`, ar: `وبحلول عام 2016، ارتفع هذا الرقم إلى 1,235 مليونا، محققاً 1,220 مليار دولار أمريكي من الإنفاق في الوجهات السياحية.` },
+          { en: `The COVID-19 crisis had significant negative effects on international tourism significantly slowing the overall increasing trend.`, ar: `وكان لأزمة كوفيد-19 آثار سلبية كبيرة على السياحة الدولية، إذ أبطأت بشكل ملحوظ الاتجاه العام المتزايد.` },
+          { en: `International tourism has significant impacts on the environment, exacerbated in part by the problems created by air travel but also by other issues, including wealthy tourists bringing lifestyles that stress local infrastructure, water and trash systems among others.`, ar: `وللسياحة الدولية تأثيرات كبيرة على البيئة، تتفاقم جزئياً بسبب المشكلات الناتجة عن السفر الجوي، وأيضاً بسبب قضايا أخرى، منها جلب السياح الأثرياء أنماط حياة تُجهد البنية التحتية المحلية وأنظمة المياه والقمامة وغيرها.` }
+        ],
+        vocab: [
+          [`International`, `دولي`], [`Cross`, `يعبر`], [`Borders`, `حدود`], [`National`, `وطني / قومي`],
+          [`Globalization`, `العولمة`], [`Popular`, `شائع / محبوب`], [`Global`, `عالمي`], [`Leisure`, `ترفيه / وقت فراغ`],
+          [`Organization`, `منظمة`], [`Define`, `يعرّف`], [`Environment`, `بيئة`], [`Usual`, `معتاد`],
+          [`Not more than`, `ليس أكثر من`], [`Consecutive`, `متواصل / متتالي`], [`Purposes`, `أغراض`], [`Estimate`, `يقدّر`],
+          [`Up to`, `حتى / ما يصل إلى`], [`In flight`, `على متن الطائرة`], [`Reached`, `وصل إلى`], [`Growing / Increasing`, `ينمو / متزايد`],
+          [`Corresponding to`, `يقابل / يعادل`], [`In real terms`, `بالمفهوم الفعلي`], [`Increase`, `زيادة`], [`Arrivals`, `وافدون / وصول`],
+          [`Worldwide`, `حول العالم`], [`Risen`, `يرتفع (التصريف الثالث)`], [`Producing`, `ينتج / يحقق`], [`Destination`, `وجهة سياحية`],
+          [`Spending`, `إنفاق`], [`Crisis`, `أزمة`], [`Significant`, `هام / كبير / ملحوظ`], [`Negative`, `سلبي`],
+          [`Effects / Impacts`, `تأثيرات / آثار`], [`Slowing`, `يبطئ`], [`Overall`, `إجمالي / عام`], [`Trend`, `اتجاه عام`],
+          [`Exacerbated`, `يتفاقم / يزداد سوءا`], [`In part`, `جزئيا`], [`Wealthy`, `أثرياء`], [`Lifestyles`, `أنماط حياة`],
+          [`Stress`, `يُجهد / يضغط على`], [`Infrastructure`, `البنية التحتية`], [`Local`, `محلي`], [`Trash`, `قمامة / نفايات`],
+          [`Outside usual environment`, `خارج البيئة المعتادة`], [`At any one time`, `في أي وقت محدد`], [`Destination spending`, `الإنفاق في الوجهة`], [`Over (2009)`, `مقارنة بـ / فوق`],
+          [`Among others`, `من بين أمور أخرى`], [`Overall increasing trend`, `التوجه التصاعدي العام`], [`Water and trash systems`, `أنظمة المياه والقمامة`], [`Issues`, `قضايا / مشكلات`],
+          [`Significantly slowing`, `يُبطئ بشكل ملحوظ`], [`Created by`, `مُسبَّب بـ / ناتج عن`], [`Air travel`, `سفر جوي`], [`Staying`, `إقامة / بقاء`],
+          [`People`, `الناس / أشخاص`], [`Activity`, `نشاط`], [`Travel`, `سفر`], [`Places`, `أماكن`],
+          [`Business`, `عمل / تجارة`], [`Year`, `سنة / عام`], [`World`, `العالم`], [`Other`, `أخرى`],
+          [`Time`, `وقت`], [`Health`, `صحة`], [`Problems`, `مشاكل`], [`Number`, `رقم / عدد`],
+          [`Person`, `شخص`], [`Water`, `مياه`]
+        ],
+        tf: [
+          { q: `International means global.`, ans: true, ar: `كلمة "دولي" (International) تعني "عالمي" (Global).`, corr: `` },
+          { q: `International tourism is tourism that crosses national borders.`, ans: true, ar: `السياحة الدولية هي السياحة التي تعبر الحدود الوطنية.`, corr: `` },
+          { q: `International tourism is the tourism in the same country.`, ans: false, ar: `السياحة الدولية هي السياحة داخل نفس البلد.`, corr: `International tourism crosses national borders (تعبر الحدود الوطنية وليست في نفس الدولة).` },
+          { q: `Globalization has made tourism a popular global leisure activity.`, ans: true, ar: `جعلت العولمة من السياحة نشاطا ترفيهيا عالميا شائعا.`, corr: `` },
+          { q: `The World Tourism Organization defines tourists as people "traveling to and staying in places outside their usual environment".`, ans: true, ar: `تعرّف منظمة السياحة العالمية السياح بأنهم الأشخاص "الذين يسافرون إلى أماكن خارج بيئتهم المعتادة ويقيمون فيها".`, corr: `` },
+          { q: `In tourism, a tourist stays outside his place more than one consecutive year.`, ans: false, ar: `في السياحة، يقيم السائح خارج مكانه لمدة تزيد عن عام متواصل.`, corr: `For not more than one consecutive year (لمدة لا تزيد عن عام متواصل).` },
+          { q: `People travel for only one purpose.`, ans: false, ar: `يسافر الناس لغرض واحد فقط.`, corr: `People travel for leisure, business, and other purposes (لأغراض الترفيه والعمل وأغراض أخرى).` },
+          { q: `Tourism is a part of travel.`, ans: true, ar: `السياحة جزء من السفر.`, corr: `` },
+          { q: `All travel participates in tourism.`, ans: false, ar: `كل سفر يُعد جزءا من السياحة.`, corr: `Not all travel is tourism; only travel outside one's usual environment for specific purposes and under a year.` },
+          { q: `WHO estimates that up to 600,000 people are in flight at any one time.`, ans: false, ar: `تقدّر منظمة الصحة العالمية (WHO) أن ما يصل إلى 600,000 شخص يكونون على متن الطائرات في أي وقت.`, corr: `Up to 500,000 people are in flight at any one time.` },
+          { q: `In 2010, international tourism reached US$919B.`, ans: true, ar: `في عام 2010، بلغت إيرادات السياحة الدولية 919 مليار دولار أمريكي.`, corr: `` },
+          { q: `The COVID-19 crisis had significant negative effects on international tourism.`, ans: true, ar: `كان لأزمة كوفيد-19 آثار سلبية كبيرة على السياحة الدولية.`, corr: `` },
+          { q: `International tourism has significant impacts on the environment.`, ans: true, ar: `للسياحة الدولية تأثيرات كبيرة على البيئة.`, corr: `` },
+          { q: `The passage describes the importance of tourism.`, ans: true, ar: `تصف القطعة أهمية السياحة. (ملاحظة Note: القطعة تتناول تعريفها وحجمها الاقتصادي العالمي وتأثيراتها البيئية).`, corr: `` }
+        ],
+        essays: [
+          {
+            q: `II. Translation — الترجمة (تنويه هام: الدكتور مقالش إن في أسئلة مقالي شبه دي هتيجي في الامتحان)`,
+            en: `International tourism has significant impacts on the environment, exacerbated in part by the problems created by air travel but also by other issues, including wealthy tourists bringing lifestyles that stress local infrastructure, water and trash systems among others.`,
+            ar: `وللسياحة الدولية تأثيرات كبيرة على البيئة، تتفاقم جزئيا بسبب المشكلات الناتجة عن السفر الجوي، وأيضا بسبب قضايا أخرى، منها جلب السياح الأثرياء أنماط حياة تُجهد البنية التحتية المحلية وأنظمة المياه والقمامة وغيرها.`
+          }
+        ]
+      },
+      {
+        id: `p2`,
+        title: `Passage 2: What are the Different Types of Flights?`,
+        arTitle: `القطعة الثانية: الأنواع المختلفة للرحلات الجوية — ص 117`,
+        note: ``,
+        sentences: [
+          { en: `At least once a day, you’re guaranteed to look up and see an airplane flying overhead, but you probably have no idea if you’re looking at a passenger plane, cargo plane or another type of flight.`, ar: `يُضمن لك مرة واحدة على الأقل كل يوم أن ترفع نظرك فترى طائرة تحلق في السماء لكن على الأرجح لا تعرف إن كنت تنظر إلى طائرة ركاب أم طائرة شحن أم نوع آخر من الرحلات.` },
+          { en: `Commercial flights, otherwise known as passenger flights, make up the majority of daily air traffic.`, ar: `الرحلات التجارية المعروفة أيضاً برحلات الركاب تشكل غالبية حركة الطيران اليومية.` },
+          { en: `An average day sees approximately 25,000 commercial passenger flights taking flight, or more than half of all domestic flights – although you can expect that number to skyrocket during the holidays.`, ar: `ففي اليوم المتوسط تقلع نحو 25,000 رحلة ركاب تجارية أي أكثر من نصف جميع الرحلات الداخلية وإن كان من المتوقع أن يرتفع هذا العدد ارتفاعاً حاداً خلال الإجازات.` },
+          { en: `Private Flight, also known as charter flights, these flights are arranged by individuals or groups for private use and operate outside of an airport’s normal schedule.`, ar: `الرحلات الخاصة المعروفة أيضاً برحلات الطيران المستأجر (الشارتر)، يرتبها أفراد أو مجموعات للاستخدام الخاص وتعمل خارج الجدول الزمني المعتاد للمطار.` },
+          { en: `On any given day, there are an estimated 12,000 to 15,000 private flights in the United States.`, ar: `وفي أي يوم تقريبا يُقدّر وجود 12,000 إلى 15,000 رحلة خاصة في الولايات المتحدة.` },
+          { en: `Mail and cargo flights transport goods and packages across the world and are operated by cargo airlines and postal services.`, ar: `رحلات البريد والشحن تنقل البضائع والطرود عبر العالم وتشغلها شركات طيران الشحن وخدمات البريد.` },
+          { en: `FedEx and UPS alone operated more than 1,300 flights per day in the United States.`, ar: `وقد شغلت شركتا فيديكس ويو بي إس وحدهما أكثر من 1,300 رحلة يومياً في الولايات المتحدة.` },
+          { en: `This number can increase during peak shipping seasons, like holidays.`, ar: `ويمكن أن يزداد هذا العدد خلال مواسم الشحن القصوى مثل الإجازات.` },
+          { en: `Other specialized flights, such as medical evacuation, humanitarian and experimental test flights, are only conducted as needed.`, ar: `الرحلات المتخصصة الأخرى مثل الإخلاء الطبي والرحلات الإنسانية ورحلات الاختبار التجريبية لا تُنفّذ إلا عند الحاجة.` },
+          { en: `As such, their air occupancy is too minimal to be statistically significant.`, ar: `ولهذا فإن نسبة إشغالها للجو ضئيلة جداً بحيث لا تكون ذات دلالة إحصائية.` }
+        ],
+        vocab: [
+          [`Guaranteed`, `مضمون`], [`Probably`, `على الأرجح / محتملا`], [`Overhead`, `فوق الرأس / في السماء`], [`Cargo`, `شحن / بضائع`],
+          [`Commercial`, `تجاري`], [`Otherwise`, `وإلا / يُعرف أيضا بـ`], [`Majority`, `أغلبية`], [`Traffic`, `حركة الطيران / المرور`],
+          [`Average`, `متوسط`], [`Approximately`, `تقريبا`], [`Domestic`, `محلي / داخلي`], [`Skyrocket`, `يرتفع ارتفاعا حادا`],
+          [`Charter`, `طيران مستأجر (شارتر)`], [`Arranged`, `مُرتّب / مُنظَّم`], [`Individuals`, `أفراد`], [`Operate`, `يعمل / يشغّل`],
+          [`Estimated`, `مُقدّر`], [`Mail`, `بريد`], [`Goods`, `بضائع / سلع`], [`Packages`, `طرود`],
+          [`Postal services`, `خدمات بريدية`], [`Peak seasons`, `مواسم الذروة`], [`Shipping`, `شحن`], [`Specialized`, `متخصص`],
+          [`Medical evacuation`, `إخلاء طبي`], [`Humanitarian`, `إنساني`], [`Experimental`, `تجريبي`], [`Conducted`, `يُنفَّذ / يُجرى`],
+          [`Occupancy`, `إشغال`], [`Minimal`, `ضئيل جدا / بالحد الأدنى`], [`Statistically`, `إحصائيا`], [`Significant`, `ذو دلالة / مهم`],
+          [`Taking flight`, `تقلع / تحلق في الجو`], [`At least once`, `مرة واحدة على الأقل`], [`For private use`, `للاستخدام الخاص`], [`Outside normal schedule`, `خارج الجدول المعتاد`],
+          [`Alone`, `وحدها / بمفردها`], [`On any given day`, `في أي يوم محدد`], [`As such`, `وبناء على ذلك / ولهذا`], [`As needed`, `عند الحاجة`],
+          [`Cargo plane`, `طائرة شحن`], [`Passenger plane`, `طائرة ركاب`], [`Airport's normal schedule`, `الجدول الزمني للمطار`], [`Cargo airlines`, `شركات طيران الشحن`],
+          [`Airplane`, `طائرة`], [`Day`, `يوم`], [`Type`, `نوع`], [`Look up`, `ينظر`],
+          [`Passenger`, `راكب / مسافر`], [`See`, `يرى`], [`Idea`, `فكرة`], [`Every day`, `كل يوم`],
+          [`Groups`, `مجموعات`], [`Holidays`, `إجازات / عطلات`], [`World`, `عالم`], [`Airport`, `مطار`],
+          [`Half`, `نصف`], [`Medical`, `طبي`]
+        ],
+        tf: [
+          { q: `Commercial flights make up the majority of daily air traffic.`, ans: true, ar: `تشكل الرحلات التجارية غالبية حركة الطيران اليومية.`, corr: `` },
+          { q: `An average day sees approximately 25,000 commercial passenger flights taking flight.`, ans: true, ar: `يشهد اليوم المتوسط إقلاع ما يقرب من 25,000 رحلة ركاب تجارية.`, corr: `` },
+          { q: `The word skyrocket means raises.`, ans: true, ar: `كلمة "skyrocket" (يرتفع ارتفاعاً حاداً) تعني "raises" (يرتفع / يزداد).`, corr: `` },
+          { q: `Private Flight is also known as charter flights.`, ans: true, ar: `تُعرف الرحلات الخاصة أيضاً برحلات الطيران المستأجر (الشارتر).`, corr: `` },
+          { q: `Private Flight are arranged by individuals only.`, ans: false, ar: `يتم ترتيب الرحلات الخاصة من قِبل الأفراد فقط.`, corr: `They are arranged by individuals or groups (يرتبها أفراد أو مجموعات).` },
+          { q: `Private Flight are always scheduled.`, ans: false, ar: `الرحلات الخاصة مجدولة دائما.`, corr: `They operate outside of an airport's normal schedule (تعمل خارج الجدول الزمني المعتاد للمطار).` },
+          { q: `Every day, there are an estimated 12,000 to 15,000 private flights in the United States.`, ans: true, ar: `يوجد كل يوم ما يُقدّر بـ 12,000 إلى 15,000 رحلة خاصة في الولايات المتحدة.`, corr: `` },
+          { q: `Mail and cargo flights transport goods and packages across the world.`, ans: true, ar: `تنقل رحلات البريد والشحن البضائع والطرود عبر العالم.`, corr: `` },
+          { q: `Mail and cargo flights are operated by cargo airlines and postal services.`, ans: true, ar: `يتم تشغيل رحلات البريد والشحن بواسطة شركات طيران الشحن وخدمات البريد.`, corr: `` },
+          { q: `FedEx and UPS are cargo flights operators.`, ans: true, ar: `شركتا فيديكس (FedEx) ويو بي إس (UPS) هما من مشغلي رحلات الشحن.`, corr: `` },
+          { q: `Medical evacuation and humanitarian and experimental test are other forms of flights.`, ans: true, ar: `الإخلاء الطبي والرحلات الإنسانية ورحلات الاختبار التجريبية هي أشكال أخرى من الرحلات.`, corr: `` },
+          { q: `Medical evacuation flights are more than private flights.`, ans: false, ar: `رحلات الإخلاء الطبي أكثر من الرحلات الخاصة.`, corr: `Their air occupancy is too minimal to be statistically significant (نسبة إشغالها ضئيلة جدا).` },
+          { q: `The passage describes the history of FedEx.`, ans: false, ar: `تصف القطعة تاريخ شركة فيديكس.`, corr: `The passage describes the different types of flights (تصف الأنواع المختلفة للرحلات الجوية).` },
+          { q: `FedEx and UPS work in the US.`, ans: true, ar: `تعمل شركتا فيديكس ويو بي إس في الولايات المتحدة.`, corr: `` }
+        ],
+        essays: [
+          {
+            q: `1. What are the different types of flights? (ما هي الأنواع المختلفة للرحلات الجوية؟)`,
+            en: `Commercial (passenger) flights, private (charter) flights, mail and cargo flights, and other specialized flights (such as medical evacuation, humanitarian, and experimental test flights).`,
+            ar: `الرحلات التجارية (الركاب)، الرحلات الخاصة (الشارتر)، رحلات البريد والشحن، والرحلات المتخصصة الأخرى (مثل الإخلاء الطبي، والرحلات الإنسانية، ورحلات الاختبار التجريبية).`
+          },
+          {
+            q: `2. What are private flights? (ما هي الرحلات الخاصة؟)`,
+            en: `Private flights (also known as charter flights) are flights arranged by individuals or groups for private use, and they operate outside of an airport's normal schedule.`,
+            ar: `الرحلات الخاصة (المعروفة أيضا برحلات الشارتر) هي رحلات يرتبها أفراد أو مجموعات للاستخدام الخاص، وتعمل خارج الجدول الزمني المعتاد للمطار.`
+          },
+          {
+            q: `3. Mention five types of flights explained in the passage. (اذكر خمسة أنواع من الرحلات الجوية الموضحة في القطعة.)`,
+            en: `1) Commercial (passenger) flights. 2) Private (charter) flights. 3) Mail and cargo flights. 4) Medical evacuation flights. 5) Humanitarian flights (or experimental test flights).`,
+            ar: `1) الرحلات التجارية (الركاب). 2) الرحلات الخاصة (الشارتر). 3) رحلات البريد والشحن. 4) رحلات الإخلاء الطبي. 5) الرحلات الإنسانية (أو رحلات الاختبار التجريبية).`
+          }
+        ]
+      },
+      {
+        id: `p3`,
+        title: `Passage 3: Cultural Tourism`,
+        arTitle: `القطعة الثالثة: السياحة الثقافية — ص 121–124`,
+        note: ``,
+        sentences: [
+          { en: `Cultural tourism is a type of tourism where the traveler is motivated by a desire to learn about and engage with the history, traditions, practices and cultural attractions of a location.`, ar: `السياحة الثقافية هي نوع من السياحة يكون فيه المسافر مدفوعا برغبة في التعرف على تاريخ المكان وتقاليده وممارساته ومعالمه الثقافية والانخراط فيها.` },
+          { en: `It is often concerned with experiencing other ways of life and engaging with people, but cultural tourism can also help to fund conservation efforts too.`, ar: `وغالبا ما تهتم بتجربة أساليب حياة أخرى والتفاعل مع الناس، كما يمكن للسياحة الثقافية أن تساعد في تمويل جهود الحفاظ على التراث أيضا.` },
+          { en: `By its very nature, cultural tourism can take many different forms, with relevant activities including visiting monuments, museums and religious sites, attending festivals, engaging with the arts or learning the local language.`, ar: `وبحكم طبيعتها يمكن أن تتخذ السياحة الثقافية أشكالا مختلفة كثيرة، وتشمل أنشطتها ذات الصلة زيارة الآثار والمتاحف والمواقع الدينية، وحضور المهرجانات، والانخراط في الفنون، أو تعلم اللغة المحلية.` },
+          { en: `It can also provide communities with a means of monetizing their cultural heritage, although efforts do need to be taken to limit some of the possible negative side effects of a booming tourism industry.`, ar: `كما يمكنها أن تمنح المجتمعات وسيلة لتحويل تراثها الثقافي إلى دخل مالي، وإن كان لا بد من بذل جهود للحد من بعض الآثار الجانبية المحتملة لازدهار قطاع السياحة.` },
+          { en: `This form of tourism is becoming generally more popular throughout the world, and a recent OECD report has highlighted the role that cultural tourism can play in regional development in different world regions.`, ar: `وأصبح هذا الشكل من السياحة أكثر شعبية بشكل عام في أنحاء العالم، وقد أبرز تقرير حديث لمنظمة التعاون الاقتصادي والتنمية (OECD) الدور الذي يمكن أن تلعبه السياحة الثقافية في التنمية الإقليمية في مناطق مختلفة من العالم.` },
+          { en: `Cultural tourism has recently shifted towards meeting the growing desire for cultural "experiences" in particular.`, ar: `وقد تحولت السياحة الثقافية مؤخرا نحو تلبية الرغبة المتزايدة في "التجارب" الثقافية على وجه الخصوص.` },
+          { en: `Sectors of cultural tourism can be distinguished both by the destination (urban cultural tourism, rural cultural tourism, etc.) as well as the theme of the trip (heritage tourism, popular culture tourism, etc.).`, ar: `ويمكن التمييز بين قطاعات السياحة الثقافية بحسب الوجهة (السياحة الثقافية الحضرية، والسياحة الثقافية الريفية، وغيرها) وكذلك بحسب موضوع الرحلة (سياحة التراث، وسياحة الثقافة الشعبية، وغيرها).` }
+        ],
+        vocab: [
+          [`Cultural`, `ثقافي`], [`Motivated`, `دافع / متحفز`], [`Traditions`, `تقاليد`], [`Engage with`, `ينخرط في / يتفاعل مع`],
+          [`Practices`, `ممارسات`], [`Attractions`, `معالم جذب`], [`Fund`, `يموّل / تمويل`], [`Concerned with`, `معني بـ / يهتم بـ`],
+          [`By its very nature`, `بطبيعتها / بذاتها`], [`Conservation efforts`, `جهود الحفظ / الصون`], [`Monuments`, `آثار / معالم أثرية`], [`Relevant`, `ذات صلة`],
+          [`Attending`, `يحضر / حضور`], [`Religious sites`, `مواقع دينية`], [`Means`, `وسيلة / أداة`], [`Communities`, `مجتمعات`],
+          [`Cultural heritage`, `تراث ثقافي`], [`Monetizing heritage`, `تحويل التراث إلى دخل`], [`Side effects`, `آثار جانبية`], [`Limit`, `يحدّ من / يقلل`],
+          [`Highlighted`, `يُبرز / يسلط الضوء`], [`Booming`, `مزدهر / نام`], [`Shifted towards`, `تحول / اتجه نحو`], [`Regional development`, `تنمية إقليمية`],
+          [`Sectors`, `قطاعات`], [`In particular`, `على وجه الخصوص`], [`Urban`, `حضرية`], [`Distinguished`, `يُميّز بين`],
+          [`Theme of the trip`, `موضوع الرحلة`], [`Rural`, `ريفية`], [`Popular culture`, `الثقافة الشعبية`], [`Heritage tourism`, `سياحة التراث`],
+          [`Growing desire`, `رغبة متزايدة`], [`Ways of life`, `أساليب حياة`], [`Location`, `مكان / موقع`], [`History`, `تاريخ`],
+          [`Learn`, `يتعلم`], [`Desire`, `رغبة`], [`Arts`, `فنون`], [`Museums`, `متاحف`],
+          [`Language`, `لغة`], [`Festivals`, `مهرجانات`], [`Recent`, `حديث / جديد`], [`Report`, `تقرير`],
+          [`Regions`, `مناطق`], [`Role`, `دور`], [`Forms`, `أشكال`], [`Trip`, `رحلة`]
+        ],
+        tf: [
+          { q: `Cultural tourism is a type of tourism aims at learning about medicine.`, ans: false, ar: `السياحة الثقافية نوع من السياحة يهدف إلى تعلم الطب.`, corr: `It aims at learning about and engaging with history, traditions, practices, and cultural attractions.` },
+          { q: `Cultural tourism is not concerned with experiencing other ways of life.`, ans: false, ar: `السياحة الثقافية لا تهتم بتجربة أساليب حياة أخرى.`, corr: `It is often concerned with experiencing other ways of life and engaging with people.` },
+          { q: `Cultural tourism can take only one form.`, ans: false, ar: `يمكن أن تتخذ السياحة الثقافية شكلا واحدا فقط.`, corr: `Cultural tourism can take many different forms.` },
+          { q: `Visiting monuments, museums and religious sites is not form of cultural tourism.`, ans: false, ar: `زيارة الآثار والمتاحف والمواقع الدينية ليست شكلا من أشكال السياحة الثقافية.`, corr: `They are relevant activities of cultural tourism.` },
+          { q: `Learning the local language is not associated to cultural tourism.`, ans: false, ar: `تعلم اللغة المحلية لا يرتبط بالسياحة الثقافية.`, corr: `Learning the local language is one of the activities of cultural tourism.` },
+          { q: `Cultural tourism is a popular form of tourism.`, ans: true, ar: `السياحة الثقافية شكل شائع من أشكال السياحة.`, corr: `` },
+          { q: `"Monetizing" means changing things into money.`, ans: true, ar: `كلمة "Monetizing" تعني تحويل الأشياء إلى أموال.`, corr: `` },
+          { q: `OECD means Organization for Economic Co-operation and Development.`, ans: true, ar: `اختصار OECD يعني منظمة التعاون الاقتصادي والتنمية.`, corr: `` },
+          { q: `Cultural tourism plays an important role in countries' development.`, ans: true, ar: `تلعب السياحة الثقافية دورا مهما في تنمية الدول.`, corr: `` },
+          { q: `Sectors of cultural tourism can be distinguished both by the destination and the theme of the trip.`, ans: true, ar: `يمكن التمييز بين قطاعات السياحة الثقافية بحسب الوجهة وموضوع الرحلة معا.`, corr: `` }
+        ],
+        essays: [
+          { q: `1. What is OECD? (ما هي منظمة OECD؟)`, en: `OECD stands for the Organization for Economic Co-operation and Development.`, ar: `منظمة التعاون الاقتصادي والتنمية.` },
+          { q: `2. How can sectors of cultural tourism be distinguished? (كيف يمكن التمييز بين قطاعات السياحة الثقافية؟)`, en: `They can be distinguished both by the destination (such as urban or rural cultural tourism) and by the theme of the trip (such as heritage or popular culture tourism).`, ar: `يمكن التمييز بينها بحسب الوجهة (مثل السياحة الثقافية الحضرية أو الريفية) وبحسب موضوع الرحلة (مثل سياحة التراث أو الثقافة الشعبية).` },
+          { q: `3. What is cultural tourism? (ما هي السياحة الثقافية؟)`, en: `It is a type of tourism motivated by a desire to learn about and engage with a location's history, traditions, practices, ways of life, and cultural attractions, while also helping fund conservation efforts.`, ar: `هي نوع من السياحة يكون دافعه الرغبة في التعرف على تاريخ المكان وتقاليده وممارساته وأساليب حياته ومعالمه الثقافية والانخراط فيها، كما تساعد في تمويل جهود الحفاظ على التراث.` },
+          { q: `4. Summarize the passage in 80 words. (لخّص القطعة في حوالي 80 كلمة.)`, en: `Cultural tourism motivates travelers to learn about and experience a destination's history, traditions, ways of life, and cultural attractions through activities like visiting museums, monuments, and festivals. It helps fund conservation efforts and allows communities to monetize their heritage, though negative side effects must be limited. Growing globally and highlighted by the OECD for regional development, it focuses on cultural experiences and is categorized by destination (urban, rural) and trip theme (heritage, popular culture).`, ar: `تحفّز السياحة الثقافية المسافرين على التعرف على تاريخ الوجهة وتقاليدها وأساليب حياتها ومعالمها الثقافية عبر أنشطة مثل زيارة المتاحف والآثار والمهرجانات. وتساعد في تمويل جهود الحفظ وتمنح المجتمعات وسيلة لتحويل تراثها إلى دخل مع ضرورة الحد من الآثار السلبية. ومع تزايد شعبيتها عالمياً وإبراز OECD لدورها في التنمية الإقليمية، تركز على التجارب الثقافية وتُصنّف حسب الوجهة (حضرية/ريفية) وموضوع الرحلة (تراث/ثقافة شعبية).` },
+          { q: `5. Write a paragraph on "cultural tourism." (اكتب فقرة عن «السياحة الثقافية».)`, en: `Cultural tourism allows travelers to immerse themselves in the history, traditions, arts, and daily life of different communities. By visiting museums, monuments, and religious sites or attending local festivals, visitors gain deeper understanding while supporting conservation projects and local economies. However, sustainable management is essential to reduce overcrowding and protect cultural heritage for future generations.`, ar: `تتيح السياحة الثقافية للمسافرين الاندماج في تاريخ المجتمعات المختلفة وتقاليدها وفنونها وحياتها اليومية. ومن خلال زيارة المتاحف والآثار والمواقع الدينية أو حضور المهرجانات المحلية، يكتسب الزوار فهما أعمق مع دعم مشاريع الحفظ والاقتصاد المحلي، ومع ذلك تظل الإدارة المستدامة ضرورية لتقليل الازدحام وحماية التراث الثقافي للأجيال القادمة.` }
+        ]
+      },
+      {
+        id: `p4`,
+        title: `Passage 4: Food and Beverage Department`,
+        arTitle: `القطعة الرابعة: قسم الأغذية والمشروبات — ص 125–127`,
+        note: ``,
+        sentences: [
+          { en: `Food and Beverage (F&B) is one of the core operational departments within a hotel.`, ar: `قسم الأغذية والمشروبات (F&B) هو أحد الأقسام التشغيلية الأساسية داخل الفندق.` },
+          { en: `Its purpose is to professionally manage food and drinks.`, ar: `وهدفه إدارة الطعام والشراب بشكل احترافي.` },
+          { en: `From a hotel perspective, this department is responsible for satisfying the food and beverage needs of both hotel guests and casual guests.`, ar: `ومن منظور الفندق، فإن هذا القسم مسؤول عن تلبية احتياجات الأغذية والمشروبات لكل من نزلاء الفندق والضيوف العابرين.` },
+          { en: `The F&B department is usually the largest department in a hotel, and deals with the purchasing of materials and products, their storage, retrieval, processing and serving.`, ar: `وعادة ما يكون قسم الأغذية والمشروبات أكبر قسم في الفندق، ويتعامل مع شراء المواد والمنتجات وتخزينها واستردادها ومعالجتها وتقديمها.` },
+          { en: `Serving can occur as part of room service, in bars and restaurants on the hotel premises, and in banquet and conference rooms.`, ar: `ويمكن أن يتم التقديم ضمن خدمة الغرف، وفي البارات والمطاعم داخل الفندق، وفي قاعات الولائم والمؤتمرات.` },
+          { en: `F&B is a complex department where many activities take place, as can be deduced from the description provided above.`, ar: `وقسم الأغذية والمشروبات قسم معقد تجري فيه أنشطة كثيرة، كما يمكن استنتاجه من الوصف السابق.` },
+          { en: `Just to give an example, processing involves retrieving items from the storage rooms, cleaning and washing them, cutting and carving them, (pre-) cooking them, assembling them on a plate while ensuring that each order is promptly attended to.`, ar: `وعلى سبيل المثال فقط، تشمل المعالجة استرداد الأصناف من المخازن، وتنظيفها وغسلها، وتقطيعها وتشكيلها، وطهيها أو تجهيزها مسبقا، وتجميعها في الطبق مع التأكد من تلبية كل طلب بسرعة.` },
+          { en: `For hotels with restaurants, the F&B department is generally the second-largest operating department on the premises and the second contributor to total revenues, after Rooms Division.`, ar: `وبالنسبة للفنادق التي بها مطاعم، فإن قسم الأغذية والمشروبات عموما هو ثاني أكبر قسم تشغيلي في الفندق وثاني أكبر مساهم في إجمالي الإيرادات بعد قسم الغرف.` }
+        ],
+        vocab: [
+          [`Core`, `أساسي / جوهري`], [`Food & Beverage`, `أغذية ومشروبات`], [`Purpose`, `غرض / هدف`], [`Operational`, `تشغيلي`],
+          [`Perspective`, `منظور / وجهة نظر`], [`Professionally`, `بشكل احترافي`], [`Hotel guests`, `نزلاء الفندق`], [`Satisfying`, `تلبية / إشباع`],
+          [`Purchasing`, `شراء`], [`Casual guests`, `ضيوف عابرون`], [`Retrieval`, `استرداد`], [`Storage`, `تخزين`],
+          [`Serving`, `تقديم / خدمة`], [`Processing`, `معالجة / تجهيز`], [`Premises`, `مباني / مرافق الفندق`], [`Room service`, `خدمة الغرف`],
+          [`Conference rooms`, `قاعات المؤتمرات`], [`Banquet rooms`, `قاعات الولائم`], [`Deduced`, `يُستنتج`], [`Complex`, `معقد / مركب`],
+          [`Cutting & carving`, `تقطيع ونحت / تشكيل`], [`Cleaning & washing`, `تنظيف وغسل`], [`Assembling on a plate`, `تجميع في الطبق`], [`Pre-cooking`, `طهي مسبق`],
+          [`Contributor`, `مساهم`], [`Promptly`, `بسرعة / فورا`], [`Rooms Division`, `قسم الغرف`], [`Total revenues`, `إجمالي الإيرادات`],
+          [`Department`, `قسم`], [`Hotel`, `فندق`], [`Drinks`, `مشروبات / شراب`], [`Food`, `طعام`],
+          [`Largest`, `الأكبر`], [`Needs`, `احتياجات`], [`Products`, `منتجات`], [`Materials`, `مواد`],
+          [`Room`, `غرفة`], [`Restaurants`, `مطاعم`], [`Description`, `وصف`], [`Activities`, `أنشطة`],
+          [`Order`, `طلب`], [`Example`, `مثال`]
+        ],
+        tf: [
+          { q: `Food and Beverage (F&B) is one of the core operational departments within a hotel.`, ans: true, ar: `قسم الأغذية والمشروبات هو أحد الأقسام التشغيلية الأساسية داخل الفندق.`, corr: `` },
+          { q: `F&B is not important sector at hotels.`, ans: false, ar: `قسم الأغذية والمشروبات ليس قطاعا مهما في الفنادق.`, corr: `F&B is a core operational department and a major contributor to revenues.` },
+          { q: `F&B is responsible for satisfying the food and beverage needs of both hotel guests and casual guests.`, ans: true, ar: `القسم مسؤول عن تلبية احتياجات الأغذية والمشروبات لنزلاء الفندق والضيوف العابرين معا.`, corr: `` },
+          { q: `F&B serves both hotel guests and casual guests.`, ans: true, ar: `يخدم قسم الأغذية والمشروبات نزلاء الفندق والضيوف العابرين معا.`, corr: `` },
+          { q: `The F&B department is usually the largest department in a hotel.`, ans: true, ar: `عادة ما يكون قسم الأغذية والمشروبات أكبر قسم في الفندق.`, corr: `` },
+          { q: `F&B deals with the purchasing of materials and products.`, ans: true, ar: `يتعامل القسم مع شراء المواد والمنتجات.`, corr: `` },
+          { q: `F&B is a simple department.`, ans: false, ar: `قسم الأغذية والمشروبات قسم بسيط.`, corr: `F&B is a complex department where many activities take place.` },
+          { q: `F&B manages food only and does not manage drinks.`, ans: false, ar: `يدير القسم الطعام فقط ولا يدير المشروبات.`, corr: `Its purpose is to professionally manage both food and drinks.` },
+          { q: `F&B is responsible for casual guests only.`, ans: false, ar: `القسم مسؤول عن الضيوف العابرين فقط.`, corr: `It is responsible for both hotel guests and casual guests.` },
+          { q: `The passage explains the importance of hotels.`, ans: false, ar: `توضح القطعة أهمية الفنادق.`, corr: `The passage explains the role, activities, and importance of the Food and Beverage (F&B) department.` }
+        ],
+        essays: [
+          { q: `1. What is the importance of Food and Beverage (F&B) department? (ما أهمية قسم الأغذية والمشروبات F&B؟)`, en: `It is one of the core operational departments that professionally manages food and drinks, satisfies the needs of hotel and casual guests, is usually the largest department (or second-largest in hotels with restaurants), and is the second contributor to total revenues after Rooms Division.`, ar: `يُعد من الأقسام التشغيلية الأساسية التي تدير الطعام والشراب باحترافية، وتلبي احتياجات النزلاء والضيوف العابرين، وغالبا ما يكون أكبر قسم (أو ثاني أكبر قسم في الفنادق ذات المطاعم) وثاني أكبر مساهم في إجمالي الإيرادات بعد قسم الغرف.` },
+          { q: `2. What is the first largest operating department at hotels? (ما هو أكبر قسم تشغيلي أول في الفنادق؟)`, en: `Rooms Division (for hotels with restaurants, it is the largest operating department and the top contributor to total revenues).`, ar: `قسم الغرف (Rooms Division)، فهو أكبر قسم تشغيلي والأكثر مساهمة في إجمالي الإيرادات في الفنادق ذات المطاعم.` },
+          { q: `3. Summarize the passage in about 70 words. (لخّص القطعة في حوالي 70 كلمة.)`, en: `Food and Beverage (F&B) is a core operational hotel department managing food and drinks professionally for hotel and casual guests. Usually the largest department, it handles purchasing, storage, retrieval, processing, and serving across room service, bars, restaurants, and banquet/conference rooms. Processing involves complex steps like cleaning, cutting, cooking, and prompt plating. In hotels with restaurants, F&B ranks second in size and revenue contribution after Rooms Division.`, ar: `يُعد قسم الأغذية والمشروبات (F&B) قسماً تشغيلياً أساسياً يدير الطعام والشراب باحترافية للنزلاء والضيوف العابرين، وغالباً ما يكون الأكبر، حيث يتولى الشراء والتخزين والاسترداد والمعالجة والتقديم في خدمة الغرف والبارات والمطاعم وقاعات الولائم والمؤتمرات. وتشمل المعالجة خطوات معقدة كالتنظيف والتقطيع والطهي والتقديم السريع. وفي الفنادق ذات المطاعم يأتي ثانياً من حيث الحجم والإيرادات بعد قسم الغرف.` }
+        ]
+      },
+      {
+        id: `p5`,
+        title: `Passage 5 (Extra): Ecotourism`,
+        arTitle: `السياحة البيئية — ص 114 (للمذاكرة الاحتياطية)`,
+        note: `تنويه: قطعة للمذاكرة الاحتياطية 99% مش هتيجي ف الامتحان لأن الدكتور مقالش عليها بس حطيتها احتياطي.`,
+        sentences: [
+          { en: `Ecotourism is a form of tourism marketed as "responsible" travel (using what proponents say is sustainable transport) to natural areas, conserving the environment, and improving the well-being of the local people.`, ar: `السياحة البيئية (Ecotourism) هي شكل من أشكال السياحة يُسوَّق على أنه سفر "مسؤول" (باستخدام ما يقول مؤيدوه إنه نقل مستدام) إلى المناطق الطبيعية، مع الحفاظ على البيئة وتحسين رفاهية السكان المحليين.` },
+          { en: `Since the 1980s, ecotourism has been considered an important endeavor by environmentalists, who have said they want future generations to experience destinations relatively untouched by human intervention.`, ar: `ومنذ ثمانينيات القرن الماضي، عُدّت السياحة البيئية جهدا مهما في نظر دعاة حماية البيئة، الذين قالوا إنهم يريدون أن تعيش الأجيال القادمة وجهات سياحية لم تمسها التدخلات البشرية نسبيا.` },
+          { en: `Ecotourism may focus on educating travelers on local environments and natural surroundings with an eye to ecological conservation.`, ar: `وقد تركز السياحة البيئية على تثقيف المسافرين بالبيئات المحلية والمحيط الطبيعي بهدف الحفاظ على البيئة.` },
+          { en: `Some include in the definition of ecotourism the effort to produce economic opportunities that make the conservation of natural resources financially possible.`, ar: `ويُدرج بعضهم في تعريف السياحة البيئية السعي إلى توفير فرص اقتصادية تجعل الحفاظ على الموارد الطبيعية ممكنا ماليا.` },
+          { en: `Generally, ecotourism deals with interaction with biotic components of the natural environments.`, ar: `وعموما تتعامل السياحة البيئية مع التفاعل مع المكونات الحيوية للبيئات الطبيعية.` },
+          { en: `Ecotourism focuses on what advocates define as socially responsible travel, personal growth, and environmental sustainability.`, ar: `وتركز السياحة البيئية على ما يعرّفه مؤيدوها بأنه سفر مسؤول اجتماعيا، والنمو الشخصي، والاستدامة البيئية.` },
+          { en: `Ecotourism aims at minimal environmental impact on the areas visited.`, ar: `وتهدف السياحة البيئية إلى أدنى تأثير بيئي على المناطق التي تتم زيارتها.` },
+          { en: `Besides fostering respect towards the natural environment, ecotourism endeavors to create socio-economic benefits for the area's communities.`, ar: `وإلى جانب تعزيز احترام البيئة الطبيعية، تسعى السياحة البيئية إلى خلق منافع اجتماعية واقتصادية لمجتمعات المنطقة.` }
+        ],
+        vocab: [
+          [`Form`, `شكل / نوع`], [`Ecotourism`, `السياحة البيئية`], [`Responsible`, `مسؤول`], [`Marketed`, `يُسوَّق / تسويق`],
+          [`Sustainable transport`, `نقل مستدام`], [`Proponents / Advocates`, `مؤيدون / أنصار`], [`Conserving`, `الحفاظ على`], [`Natural areas`, `مناطق طبيعية`],
+          [`Improving`, `تحسين`], [`Environment`, `البيئة`], [`Local people`, `السكان المحليون`], [`Well-being`, `رفاهية`],
+          [`Environmentalists`, `دعاة حماية البيئة`], [`Endeavor`, `جهد / مسعى`], [`Destinations`, `وجهات سياحية`], [`Future generations`, `الأجيال القادمة`],
+          [`Human intervention`, `تدخل بشري`], [`Untouched`, `لم تمسها`], [`Natural surroundings`, `المحيط الطبيعي`], [`Educating`, `تثقيف / تعليم`],
+          [`Economic opportunities`, `فرص اقتصادية`], [`Ecological conservation`, `حفاظ بيئي`], [`Financially possible`, `ممكنا ماليا`], [`Natural resources`, `موارد طبيعية`],
+          [`Biotic components`, `مكونات حيوية`], [`Interaction`, `تفاعل`], [`Environmental sustainability`, `الاستدامة البيئية`], [`Personal growth`, `النمو الشخصي`],
+          [`Fostering respect`, `تعزيز الاحترام`], [`Minimal impact`, `أدنى تأثير`], [`Communities`, `مجتمعات`], [`Socio-economic benefits`, `منافع اجتماعية واقتصادية`],
+          [`Travelers`, `مسافرون`], [`Travel`, `رحلة / سفر`], [`Local`, `محلي`], [`Natural`, `طبيعي`],
+          [`Create`, `يخلق / ينشئ`], [`Aims`, `أهداف / يهدف`], [`Area`, `منطقة`], [`Important`, `مهم`]
+        ],
+        tf: [
+          { q: `Ecotourism is a form of tourism.`, ans: true, ar: `السياحة البيئية هي شكل من أشكال السياحة.`, corr: `` },
+          { q: `Ecotourism is a form of tourism marketed as "eligible" travel.`, ans: false, ar: `السياحة البيئية هي شكل من أشكال السياحة يُسوَّق على أنه سفر "مؤهل".`, corr: `It is marketed as "responsible" travel (يُسوَّق على أنه سفر "مسؤول").` },
+          { q: `Ecotourism is a journey to natural areas.`, ans: true, ar: `السياحة البيئية هي رحلة إلى المناطق الطبيعية.`, corr: `` },
+          { q: `Ecotourism aims at conserving the environment.`, ans: true, ar: `تهدف السياحة البيئية إلى الحفاظ على البيئة.`, corr: `` },
+          { q: `Since the 1980s, ecotourism has been considered an important endeavor by environmentalists.`, ans: true, ar: `منذ ثمانينيات القرن الماضي، عُدّت السياحة البيئية جهدا مهما من قِبل دعاة حماية البيئة.`, corr: `` },
+          { q: `Environmentalists is a person who is interested in natural environment, and who wants to preserve it.`, ans: true, ar: `دعاة حماية البيئة (Environmentalist) هو شخص مهتم بالبيئة الطبيعية ويريد الحفاظ عليها.`, corr: `` },
+          { q: `Ecotourism may focus on educating travelers on local environments.`, ans: true, ar: `قد تركز السياحة البيئية على تثقيف المسافرين حول البيئات المحلية.`, corr: `` },
+          { q: `Ecotourism deals with interaction with biotic components of the natural environments.`, ans: true, ar: `تتعامل السياحة البيئية مع التفاعل مع المكونات الحيوية للبيئات الطبيعية.`, corr: `` },
+          { q: `Ecotourism focuses on what advocates define as socially responsible travel.`, ans: true, ar: `تركز السياحة البيئية على ما يعرّفه مؤيدوها بأنه سفر مسؤول اجتماعيا.`, corr: `` },
+          { q: `Ecotourism is not associated to sustainability.`, ans: false, ar: `السياحة البيئية لا ترتبط بالاستدامة.`, corr: `It focuses on environmental sustainability and sustainable transport (تركز على الاستدامة البيئية والنقل المستدام).` },
+          { q: `Ecotourism aims at minimal environmental impact on the areas visited.`, ans: true, ar: `تهدف السياحة البيئية إلى أدنى تأثير بيئي على المناطق التي تتم زيارتها.`, corr: `` },
+          { q: `Ecotourism does not endeavor to create socio-economic benefits.`, ans: false, ar: `لا تسعى السياحة البيئية إلى خلق منافع اجتماعية واقتصادية.`, corr: `Ecotourism endeavors to create socio-economic benefits for the area's communities (تسعى إلى خلق منافع اجتماعية واقتصادية لمجتمعات المنطقة).` },
+          { q: `The passage explains the economic impact of tourism.`, ans: false, ar: `تشرح القطعة الأثر الاقتصادي للسياحة فقط.`, corr: `The passage explains ecotourism, its definition, goals, and environmental/socio-economic benefits (تشرح السياحة البيئية وتعريفها وأهدافها).` },
+          { q: `The best title of the passage is "Tourism and Culture".`, ans: false, ar: `أفضل عنوان للقطعة هو "السياحة والثقافة".`, corr: `The best title is "Ecotourism" (أفضل عنوان هو "السياحة البيئية").` }
+        ],
+        essays: []
+      }
+    ];
+
+    const FORMAL_MAIL_DATA = {
+      templateLines: [
+        `Dear Sir/ Dr. (اسم الي هنبعتله الايميل),`,
+        `Dear Miss/ Mrs (اسم الي هنبعتلها الايميل),`,
+        `I wish my mail finds you well.`,
+        `I am writing this mail to inform you about + (اسم الموضوع)`,
+        `[هنا هتكتب 6 جمل من ابتكارك انت عن الموضوع الي مطلوب — عن مجال الضيافة hospitality]`,
+        `I look forward to (receiving your reply / hearing from you).`,
+        `Best regards,`,
+        `[المفروض هنا بيتكتب اسمك — بس مش عارف هل دة غلط يتعمل ف الامتحان ولا لا — ابقوا اسألوا المراقب قبل أي خطوة]`
+      ],
+      notes: [
+        `الجمل الي فوق ثابتة واعتقد ان الترتيب وناحية الجملة مش بيتغير (بس مش متأكد من ان الناحية بتبقا زي مهي).`,
+        `الايميل بيبقا مبعوت لشخص واحد، انا حاطت الألقاب فوق مش اكتر.`,
+        `الألقاب: Sir: حد مهم / Miss: آنسة / Mrs: مدام.`,
+        `عندنا 3 موضوعات مش هيخرج منهم الامتحان: (Your work, your study, your career). الـ 3 موضوعات عايزينك تتكلم عن الـ hospitality (مجال الضيافة).`,
+        `سيب مسافة بين كل كلمة والتانية.`,
+        `متختصرش ف الكلام زي I’m ولكن خليها I am عشان دة ايميل رسمي.`,
+        `بداية الكلمات: الكلمة الأولى بس أول حرف فيها كابتال وباقي الجمل حروفه صغيرة ماعدا لو اسم بني آدم أو دولة أو قارة.`
+      ],
+      samples: [
+        {
+          id: `study`,
+          label: `Formal Mail about Your Study`,
+          arLabel: `إيميل رسمي عن دراستك`,
+          en: `Dear Dr. Ahmed,\nI hope this email finds you well.\nI am writing this email to inform you about my study in the hospitality field.\nI am currently studying tourism and hospitality at Alalsun Higher Institute because I am passionate about welcoming guests and providing excellent service. Through my studies, I have learned essential skills such as effective communication, teamwork, and problem-solving. I believe that working in a hotel or a resort requires patience, professionalism, and attention to detail. My goal is to gain practical experience through training so that I can build a successful career in this industry. In addition, I am eager to improve my language skills to interact comfortably with international visitors. I am confident that my dedication will help me achieve my ambitions and contribute positively to any workplace.\n\nI look forward to hearing from you.\nBest regards,\n[a Name]`,
+          ar: `عزيزي د. أحمد،\nأتمنى أن يصلك بريدي هذا وأنت بخير.\nأكتب لك هذا البريد لأخبرك عن دراستي في مجال الضيافة.\nأدرس حالياً السياحة والضيافة في معهد الألسن العالي لأنني شغوف بالترحيب بالضيوف وتقديم خدمة ممتازة. ومن خلال دراستي، تعلمت مهارات أساسية مثل التواصل الفعّال، والعمل الجماعي، وحل المشكلات. أؤمن أن العمل في فندق أو منتجع يتطلب الصبر والاحترافية والاهتمام بالتفاصيل. هدفي هو اكتساب خبرة عملية من خلال التدريب حتى أتمكن من بناء مسيرة مهنية ناجحة في هذا المجال. بالإضافة إلى ذلك، أنا متحمس لتحسين مهاراتي اللغوية للتفاعل بسهولة مع الزوار الدوليين. وأنا واثق أن تفانيّ سيساعدني على تحقيق طموحاتي والمساهمة بشكل إيجابي في أي مكان عمل.\n\nأتطلع إلى سماع ردك.\nمع خالص التحية،\n[الاسم]`
+        },
+        {
+          id: `work`,
+          label: `Formal Mail about Your Work`,
+          arLabel: `إيميل رسمي عن عملك`,
+          en: `Dear Dr. Ahmed,\nI hope this email finds you well.\nI am writing this email to inform you about my work in the hospitality field.\nI currently work as a front desk receptionist at a well-known hotel in my city. My daily responsibilities include welcoming guests, managing reservations, and answering inquiries politely. This job requires strong communication skills, patience, and the ability to stay calm under pressure. Working in a busy environment has helped me improve my teamwork and problem-solving abilities. I always do my best to ensure that every guest feels comfortable and leaves with a positive impression. I truly enjoy my work because it allows me to meet people from different cultures every day.\n\nI look forward to hearing from you.\nBest regards,\n[a Name]`,
+          ar: `عزيزي د. أحمد،\nأتمنى أن يصلك بريدي هذا وأنت بخير.\nأكتب لك هذا البريد لأخبرك عن عملي في مجال الضيافة.\nأعمل حالياً كموظف استقبال (Front Desk Receptionist) في فندق معروف في مدينتي. تشمل مسؤولياتي اليومية الترحيب بالنزلاء، وإدارة الحجوزات، والرد على الاستفسارات بأدب. تتطلب هذه الوظيفة مهارات تواصل قوية، وصبراً، وقدرة على البقاء هادئاً تحت الضغط. وقد ساعدني العمل في بيئة مزدحمة على تحسين قدراتي في العمل الجماعي وحل المشكلات. أبذل دائماً قصارى جهدي للتأكد من أن كل نزيل يشعر بالراحة ويغادر بانطباع إيجابي. أنا حقاً أستمتع بعملي لأنه يتيح لي مقابلة أشخاص من ثقافات مختلفة كل يوم.\n\nأتطلع إلى سماع ردك.\nمع خالص التحية،\n[الاسم]`
+        },
+        {
+          id: `career`,
+          label: `Formal Mail about Your Career`,
+          arLabel: `إيميل رسمي عن مستقبلك المهني`,
+          en: `Dear Dr. Ahmed,\nI hope this email finds you well.\nI am writing this email to inform you about my future career in the hospitality field.\nMy main career goal is to become a hotel manager in a leading international resort. To achieve this goal, I am focusing on gaining practical experience and improving my professional skills. I believe that a successful career in hospitality requires strong leadership, excellent customer service, and attention to detail. I also plan to attend training courses and learn new languages to work effectively with guests from all over the world. Over the next few years, I hope to work in different hotel departments to understand the industry completely. I am confident that my passion and hard work will help me build a rewarding and successful career.\n\nI look forward to hearing from you.\nBest regards,\n[a Name]`,
+          ar: `عزيزي د. أحمد،\nأتمنى أن يصلك بريدي هذا وأنت بخير.\nأكتب لك هذا البريد لأخبرك عن مسيرتي المهنية المستقبلية في مجال الضيافة.\nهدفي المهني الرئيسي هو أن أصبح مدير فندق في منتجع دولي رائد. ولتحقيق هذا الهدف، أركز على اكتساب الخبرة العملية وتحسين مهاراتي المهنية. أؤمن بأن المسيرة الناجحة في الضيافة تتطلب قيادة قوية، وخدمة عملاء ممتازة، واهتماماً بالتفاصيل. كما أخطط لحضور دورات تدريبية وتعلم لغات جديدة للعمل بفعالية مع الضيوف من جميع أنحاء العالم. وخلال السنوات القليلة القادمة، آمل أن أعمل في أقسام فندقية مختلفة لفهم الصناعة بشكل كامل. وأنا واثق أن شغفي واجتهادي سيساعدانني في بناء مسيرة مهنية مجزية وناجحة.\n\nأتطلع إلى سماع ردك.\nمع خالص التحية،\n[الاسم]`
+        }
+      ]
+    };
+
+    const QUIZZES = {
+      quiz1: {
+        title: `Quiz 1 — الكويز الأول`,
+        partA: [
+          { q: `Housekeeping staff are responsible for cleaning the rooms.`, ans: true, isGrammar: false, ar: `موظفو التدبير الفندقي مسؤولون عن تنظيف الغرف.`, corr: ``, gNote: `` },
+          { q: `"Have you ever stay in a five-star hotel?" is a correct sentence.`, ans: false, isGrammar: true, ar: `جملة "Have you ever stay in a five-star hotel?" جملة صحيحة.`, corr: `stayed`, gNote: `شرح الجرامر: زمن المضارع التام (Present Perfect) مع (Have + ever) لازم ييجي بعده التصريف الثالث للفعل (P.P)، عشان كده (stay) غلط والصح (stayed).` },
+          { q: `"You mustn’t smoke in the rooms" means smoking is not allowed.`, ans: true, isGrammar: true, ar: `جملة "You mustn’t smoke in the rooms" تعني أن التدخين غير مسموح به.`, corr: ``, gNote: `شرح الجرامر: الفعل الناقص (mustn't) بيستخدم للمنع والتحريم (غير مسموح به = not allowed).` },
+          { q: `Room service means guests must go to the restaurant to eat.`, ans: false, isGrammar: false, ar: `خدمة الغرف تعني أن على النزلاء الذهاب إلى المطعم لتناول الطعام.`, corr: `Room service means food and drinks are brought to the guest’s room.`, gNote: `` },
+          { q: `A suite is smaller than a single room.`, ans: false, isGrammar: false, ar: `الجناح أصغر من الغرفة المفردة.`, corr: `larger (أكبر)`, gNote: `` },
+          { q: `A porter carries the guests’ bags to their rooms.`, ans: true, isGrammar: false, ar: `حامل الحقائب (البورتر) يحمل حقائب النزلاء إلى غرفهم.`, corr: ``, gNote: `` },
+          { q: `A receptionist usually cooks meals for the guests.`, ans: false, isGrammar: false, ar: `موظف الاستقبال يطهو الوجبات للنزلاء عادة.`, corr: `chef (شيف)`, gNote: `` },
+          { q: `Check-in is the process of registering when a guest arrives at a hotel.`, ans: true, isGrammar: false, ar: `تسجيل الدخول (Check-in) هو عملية التسجيل عند وصول النزيل إلى الفندق.`, corr: ``, gNote: `` },
+          { q: `Guests usually check out when they arrive at the hotel.`, ans: false, isGrammar: false, ar: `عادة ما يغادر النزلاء الفندق (Check out) عند وصولهم إلى الفندق.`, corr: `check in`, gNote: `` },
+          { q: `The sentence "the rooms are cleaned every day" is in the passive voice.`, ans: true, isGrammar: true, ar: `جملة "the rooms are cleaned every day" مبنية للمجهول.`, corr: ``, gNote: `شرح الجرامر: الجملة بدأت بالمفعول به (the rooms) وبعدها (are + P.P cleaned) ودي بالظبط قاعدة المبني للمجهول في المضارع البسيط (Passive Voice).` }
+        ],
+        partB: [
+          { full: `The rooms are cleaned every day by the housekeeping staff.`, prompt: `The rooms ___ every day by the housekeeping staff.`, opts: [`are cleaned`, `clean`, `are cleaning`, `cleaned`], ans: `are cleaned`, isGrammar: true, ar: `تُنظف الغرف كل يوم بواسطة طاقم التدبير الفندقي.`, gNote: `شرح الجرامر: مبني للمجهول في المضارع البسيط (am/is/are + P.P) لأن الجملة بدأت بالمفعول به (The rooms) وفيها كلمة (every day).` },
+          { full: `How long have you been working as a receptionist?`, prompt: `How long ___ as a receptionist?`, opts: [`have you been working`, `are you work`, `did you working`, `you have worked`], ans: `have you been working`, isGrammar: true, ar: `منذ متى تعمل موظف استقبال؟`, gNote: `شرح الجرامر: مضارع تام مستمر (have been + V-ing) للسؤال بـ (How long) عن مدة فعل بدأ في الماضي ومازال مستمراً حتى الآن.` },
+          { full: `Guests have to check in before they get their room key.`, prompt: `Guests ___ check in before they get their room key.`, opts: [`have to`, `has to`, `having to`, `must to`], ans: `have to`, isGrammar: true, ar: `يجب على النزلاء تسجيل الدخول قبل أن يحصلوا على مفتاح غرفتهم.`, gNote: `شرح الجرامر: نستخدم (have to + مصدر) للتعبير عن الإلزام والضرورة، ومع الجمع (Guests) بنستخدم (have to).` },
+          { full: `If the room is not clean, the guest will complain to the manager.`, prompt: `If the room is not clean, the guest ___ to the manager.`, opts: [`will complain`, `complained`, `would complain`, `complaining`], ans: `will complain`, isGrammar: true, ar: `إذا لم تكن الغرفة نظيفة، فسوف يشتكي النزيل إلى المدير.`, gNote: `شرح الجرامر: الحالة الشرطية الأولى (1st Conditional): (If + مضارع بسيط is not)، والناحية التانية (will + مصدر complain).` },
+          { full: `A porter carries the guests’ bags to their rooms.`, prompt: `A ___ carries the guests’ bags to their rooms.`, opts: [`porter`, `chef`, `waiter`, `manager`], ans: `porter`, isGrammar: false, ar: `يحمل حامل الحقائب (البورتر) حقائب النزلاء إلى غرفهم.`, gNote: `` },
+          { full: `The hotel has a swimming pool, so it is very popular with families.`, prompt: `The hotel has a swimming pool, ___ it is very popular with families.`, opts: [`so`, `because`, `but`, `although`], ans: `so`, isGrammar: true, ar: `يوجد بالفندق حمام سباحة، لذلك هو شائع جدا بين العائلات.`, gNote: `شرح الجرامر: أداة الربط (so = لذلك) بتربط بين السبب (وجود حمام سباحة) والنتيجة (أنه شائع بين العائلات).` },
+          { full: `I would like to book a table for two at 8 p.m.`, prompt: `I ___ a table for two at 8 p.m.`, opts: [`would like to book`, `like booking`, `would like book`, `want booking`], ans: `would like to book`, isGrammar: true, ar: `أود حجز طاولة لشخصين في الساعة 8 مساءً.`, gNote: `شرح الجرامر: صيغة الطلب والعرض المهذب (would like to + مصدر الفعل book)، وحرف الجر (at) قبل الساعات.` },
+          { full: `This hotel is more expensive than the one next door.`, prompt: `This hotel is ___ than the one next door.`, opts: [`more expensive`, `expensiver`, `most expensive`, `as expensive`], ans: `more expensive`, isGrammar: true, ar: `هذا الفندق أغلى من الفندق المجاور.`, gNote: `شرح الجرامر: مقارنة بين اثنين بصفة طويلة (expensive)، فبنستخدم (more + صفة + than).` },
+          { full: `The manager is the person who is in charge of the hotel.`, prompt: `The manager is the person ___ is in charge of the hotel.`, opts: [`who`, `which`, `where`, `whose`], ans: `who`, isGrammar: true, ar: `المدير هو الشخص المسؤول عن الفندق.`, gNote: `شرح الجرامر: ضمير الوصل (who) يستخدم للعاقل (the person = الشخص).` },
+          { full: `Have you ever stayed in a five-star hotel?`, prompt: `Have you ever ___ in a five-star hotel?`, opts: [`stayed`, `stay`, `staying`, `stays`], ans: `stayed`, isGrammar: true, ar: `هل سبق لك أن أقمت في فندق خمس نجوم؟`, gNote: `شرح الجرامر: سؤال في المضارع التام (Have + فاعل + ever + P.P) للسؤال عن تجربة سابقة في الحياة.` }
+        ]
+      },
+      quiz2: {
+        title: `Quiz 2 — الكويز الثاني`,
+        partA: [
+          { q: `Check out is the process of registering a guest on arrival.`, ans: false, isGrammar: false, ar: `تسجيل المغادرة هي عملية تسجيل الضيف عند وصوله.`, corr: `check in`, gNote: `` },
+          { q: `Room Service means food and drinks delivered to the guest's room.`, ans: true, isGrammar: false, ar: `خدمة الغرف تعني توصيل الطعام والمشروبات إلى غرفة النزيل.`, corr: ``, gNote: `` },
+          { q: `A suite usually has a separate living area.`, ans: true, isGrammar: false, ar: `عادة ما يحتوي الجناح على منطقة معيشة منفصلة.`, corr: ``, gNote: `` },
+          { q: `Occupancy rate shows the percentage of available rooms that are occupied.`, ans: true, isGrammar: false, ar: `يُظهر معدل الإشغال النسبة المئوية للغرف المتاحة المشغولة.`, corr: ``, gNote: `` },
+          { q: `The Front office is responsible for cleaning the rooms.`, ans: false, isGrammar: false, ar: `مكتب الاستقبال مسؤول عن تنظيف الغرف.`, corr: `Housekeeping (التدبير الفندقي / مشرف الغرف)`, gNote: `` },
+          { q: `A Twin room has one double bed only.`, ans: false, isGrammar: false, ar: `تحتوي الغرفة التوين على سرير مزدوج واحد فقط.`, corr: `A twin room has two single beds (سريرين مفردين).`, gNote: `` },
+          { q: `A Concierge's main job is to cook meals in the hotel Kitchen.`, ans: false, isGrammar: false, ar: `تتمثل المهمة الرئيسية للكونسيرج في طهي الوجبات في مطبخ الفندق.`, corr: `Chef (الشيف)`, gNote: `` },
+          { q: `A bellboy helps guests with their luggage.`, ans: true, isGrammar: false, ar: `يساعد عامل الفندق (البيل بوي) النزلاء في حمل أمتعتهم.`, corr: ``, gNote: `` },
+          { q: `Overbooking means accepting more reservations than available rooms.`, ans: true, isGrammar: false, ar: `الحجز الزائد يعني قبول حجوزات أكثر من عدد الغرف المتاحة.`, corr: ``, gNote: `` },
+          { q: `The Housekeeping department is responsible for cleaning guest rooms.`, ans: true, isGrammar: false, ar: `يتولى قسم التدبير الفندقي مسؤولية تنظيف غرف النزلاء.`, corr: ``, gNote: `` }
+        ],
+        partB: [
+          { full: `Occupancy rate measures: the percentage of rooms occupied.`, prompt: `Occupancy rate measures: ___`, opts: [`the percentage of rooms occupied`, `the price of food`, `the number of chefs`, `the size of the lobby`], ans: `the percentage of rooms occupied`, isGrammar: false, ar: `مقياس معدل الإشغال هو النسبة المئوية للغرف المشغولة.`, gNote: `` },
+          { full: `Front Office is the department that handles reservations, keys, and guest registration.`, prompt: `___ is the department that handles reservations, keys, and guest registration.`, opts: [`Front Office`, `Housekeeping`, `Kitchen`, `F&B`], ans: `Front Office`, isGrammar: false, ar: `مكتب الاستقبال هو القسم المسؤول عن الحجوزات والمفاتيح وتسجيل النزلاء.`, gNote: `` },
+          { full: `The process of registering a guest on arrival is called Check-in.`, prompt: `The process of registering a guest on arrival is called ___.`, opts: [`Check-in`, `Check-out`, `Overbooking`, `Room service`], ans: `Check-in`, isGrammar: false, ar: `عملية تسجيل الضيف عند وصوله تسمى تسجيل الوصول (Check-in).`, gNote: `` },
+          { full: `Food and drinks delivered to the guest's room is called room service.`, prompt: `Food and drinks delivered to the guest's room is called ___.`, opts: [`room service`, `buffet`, `check-in`, `concierge`], ans: `room service`, isGrammar: false, ar: `يُطلق على خدمة توصيل الطعام والمشروبات إلى غرفة النزيل اسم خدمة الغرف.`, gNote: `` },
+          { full: `A bellboy carries guests' luggage to their rooms.`, prompt: `A ___ carries guests' luggage to their rooms.`, opts: [`bellboy`, `chef`, `receptionist`, `maid`], ans: `bellboy`, isGrammar: false, ar: `يقوم عامل الفندق (البيل بوي) بنقل أمتعة النزلاء إلى غرفهم.`, gNote: `` },
+          { full: `A twin room has two single beds.`, prompt: `A twin room has ___.`, opts: [`two single beds`, `one double bed`, `three sofas`, `no beds`], ans: `two single beds`, isGrammar: false, ar: `تحتوي الغرفة التوين على سريرين مفردين.`, gNote: `` },
+          { full: `Housekeeping is the department responsible for cleaning guest rooms.`, prompt: `___ is the department responsible for cleaning guest rooms.`, opts: [`Housekeeping`, `Front Office`, `Accounting`, `Security`], ans: `Housekeeping`, isGrammar: false, ar: `قسم التدبير الفندقي هو القسم المسؤول عن تنظيف غرف النزلاء.`, gNote: `` },
+          { full: `A concierge helps guests with tours, reservations, and local information.`, prompt: `A ___ helps guests with tours, reservations, and local information.`, opts: [`concierge`, `bellboy`, `chef`, `housekeeper`], ans: `concierge`, isGrammar: false, ar: `يساعد الكونسيرج النزلاء في الجولات السياحية والحجوزات والمعلومات المحلية.`, gNote: `` },
+          { full: `'Overbooking' means accepting more reservations than available rooms.`, prompt: `'Overbooking' means ___.`, opts: [`accepting more reservations than available rooms`, `cleaning rooms twice`, `canceling all flights`, `ordering room service`], ans: `accepting more reservations than available rooms`, isGrammar: false, ar: `الحجز الزائد يعني قبول حجوزات أكثر من عدد الغرف المتاحة.`, gNote: `` },
+          { full: `A suite is a room that has a separate living area and bedroom.`, prompt: `A ___ is a room that has a separate living area and bedroom.`, opts: [`suite`, `single room`, `twin room`, `lobby`], ans: `suite`, isGrammar: false, ar: `الجناح عبارة عن غرفة تحتوي على منطقة معيشة منفصلة وغرفة نوم.`, gNote: `` }
+        ]
+      },
+      midterm: {
+        title: `Midterm Exam — امتحان الميد تيرم`,
+        partA: [
+          { q: `A chef is the person who carries the guests’ luggage.`, ans: false, isGrammar: false, ar: `الشيف هو الشخص الذي يحمل أمتعة النزلاء.`, corr: `A chef is the person who cooks the food. A porter carries the guests’ luggage.`, gNote: `` },
+          { q: `"The room was cleaned by the maid" is in the passive voice.`, ans: true, isGrammar: true, ar: `جملة "The room was cleaned by the maid" مبنية للمجهول.`, corr: ``, gNote: `شرح الجرامر: الجملة بدأت بالمفعول به (The room) وتبعها (was + P.P cleaned) + (by الفاعل)، فدي مبني للمجهول (Passive Voice) في الماضي البسيط.` },
+          { q: `A buffet is a meal where guests serve themselves from a table of food.`, ans: true, isGrammar: false, ar: `البوفيه وجبة يخدم فيها النزلاء أنفسهم من طاولة طعام.`, corr: ``, gNote: `` },
+          { q: `A concierge helps guests with information and bookings.`, ans: true, isGrammar: false, ar: `الكونسيرج يساعد النزلاء بالمعلومات والحجوزات.`, corr: ``, gNote: `` },
+          { q: `"We have waited for you since two hours" is a correct sentence.`, ans: false, isGrammar: true, ar: `جملة "We have waited for you since two hours" جملة صحيحة.`, corr: `for`, gNote: `شرح الجرامر: نستخدم (for) قبل المدة الزمنية الكاملة زي (two hours = ساعتين)، أما (since) بتيجي قبل نقطة بداية الزمن زي (2022 أو 8 o'clock).` },
+          { q: `A twin room has one double bed.`, ans: false, isGrammar: false, ar: `الغرفة التوين بها سرير مزدوج واحد.`, corr: `two single beds (سريران مفردان)`, gNote: `` },
+          { q: `A complaint is something a guest says when he or she is not satisfied.`, ans: true, isGrammar: false, ar: `الشكوى شيء يقوله النزيل عندما لا يكون راضيا.`, corr: ``, gNote: `` },
+          { q: `Housekeeping staff are responsible for taking guests’ food orders.`, ans: false, isGrammar: false, ar: `موظفو التدبير الفندقي مسؤولون عن أخذ طلبات الطعام من النزلاء.`, corr: `Room service (or the restaurant staff).`, gNote: `` },
+          { q: `A reservation is an arrangement to keep a room or table for someone.`, ans: true, isGrammar: false, ar: `الحجز ترتيب للاحتفاظ بغرفة أو طاولة لشخص ما.`, corr: ``, gNote: `` },
+          { q: `Check-out is the time when guests receive their room keys.`, ans: false, isGrammar: false, ar: `تسجيل الخروج هو الوقت الذي يستلم فيه النزلاء مفاتيح غرفهم.`, corr: `Check-in`, gNote: `` }
+        ],
+        partB: [
+          { full: `The waiter asked the guests whether they wanted red or white wine.`, prompt: `The waiter asked the guests whether they ___ red or white wine.`, opts: [`wanted`, `want`, `wants`, `will want`], ans: `wanted`, isGrammar: true, ar: `سأل النادل الضيوف عما إذا كانوا يريدون نبيذاً أحمر أم أبيض.`, gNote: `شرح الجرامر: كلام غير مباشر (Reported Speech): في السؤال بـ (whether) بيتحول الفعل للماضي البسيط (wanted).` },
+          { full: `We are sorry; there aren’t any rooms available tonight.`, prompt: `We are sorry; there aren’t ___ rooms available tonight.`, opts: [`any`, `some`, `much`, `a`], ans: `any`, isGrammar: true, ar: `نأسف؛ لا توجد أي غرف متاحة الليلة.`, gNote: `شرح الجرامر: في الجملة المنفية (aren't) مع الاسم الجمع (rooms) نستخدم (any) وليس (some).` },
+          { full: `I have worked in this hotel since 2022.`, prompt: `I have worked in this hotel ___ 2022.`, opts: [`since`, `for`, `ago`, `in`], ans: `since`, isGrammar: true, ar: `أعمل في هذا الفندق منذ عام 2022.`, gNote: `شرح الجرامر: مضارع تام (have worked) + (since) لأن بعدها سنة محددة تمثل بداية الحدث (2022).` },
+          { full: `The hotel has been open since 1998.`, prompt: `The hotel ___ open since 1998.`, opts: [`has been`, `have been`, `was`, `is`], ans: `has been`, isGrammar: true, ar: `الفندق مفتوح منذ عام 1998.`, gNote: `شرح الجرامر: مضارع تام (has been) لأن الفاعل مفرد (The hotel) + (since) قبل سنة محددة (1998).` },
+          { full: `Guests are asked to leave their keys at reception when they leave.`, prompt: `Guests ___ to leave their keys at reception when they leave.`, opts: [`are asked`, `ask`, `asked`, `asking`], ans: `are asked`, isGrammar: true, ar: `يُطلب من النزلاء ترك مفاتيحهم في الاستقبال عند المغادرة.`, gNote: `شرح الجرامر: مبني للمجهول في المضارع البسيط (are asked = يُطلب منهم) + (to + مصدر الفعل leave).` },
+          { full: `Hotel guests usually ask the concierge for information about the city.`, prompt: `Hotel guests usually ask the ___ for information about the city.`, opts: [`concierge`, `chef`, `porter`, `maid`], ans: `concierge`, isGrammar: false, ar: `يسأل نزلاء الفندق عادة الكونسيرج عن معلومات حول المدينة.`, gNote: `` },
+          { full: `The restaurant is run by a famous chef.`, prompt: `The restaurant ___ by a famous chef.`, opts: [`is run`, `runs`, `is running`, `ran`], ans: `is run`, isGrammar: true, ar: `يُدار المطعم بواسطة شيف مشهور.`, gNote: `شرح الجرامر: مبني للمجهول في المضارع البسيط (is + P.P run) لأن الجملة بدأت بالمفعول به (The restaurant) وبعدها (by + الفاعل).` },
+          { full: `Our hotel is the most popular in the city center.`, prompt: `Our hotel is ___ in the city center.`, opts: [`the most popular`, `more popular`, `popularer`, `most popular than`], ans: `the most popular`, isGrammar: true, ar: `فندقنا هو الأكثر شعبية في وسط المدينة.`, gNote: `شرح الجرامر: صيغة التفضيل (Superlative) مع صفة طويلة (popular) بنستخدم (the most + صفة).` },
+          { full: `The guest complained about the noise in the next room.`, prompt: `The guest complained ___ the noise in the next room.`, opts: [`about`, `for`, `with`, `from`], ans: `about`, isGrammar: false, ar: `اشتكى النزيل من الضوضاء في الغرفة المجاورة.`, gNote: `` },
+          { full: `If it rains tomorrow, we will have the barbecue indoors.`, prompt: `If it rains tomorrow, we ___ the barbecue indoors.`, opts: [`will have`, `would have`, `had`, `having`], ans: `will have`, isGrammar: true, ar: `إذا أمطرت غداً، فسنقيم حفل الشواء في الداخل.`, gNote: `شرح الجرامر: الحالة الشرطية الأولى (1st Conditional): (If + مضارع بسيط rains)، والناحية التانية (will + مصدر have).` }
+        ]
+      }
+    };
+
+    // =========================================================================
+    // STATE MANAGEMENT (with notebookAppApi)
+    // =========================================================================
+    let appState = {
+      theme: `light`,
+      activeTab: `home`,
+      activePassage: 0,
+      passageSubView: `text`, // text | vocab | quiz | essays
+      vocabViewMode: `cards`, // cards | table
+      grammarMode: `main`,
+      activeMailTab: `study`,
+      showMailAr: true,
+      activeQuizSet: `quiz1`,
+      quizStudyMode: false,
+      masteredVocab: {},     // key -> true
+      passageAnswers: {},    // pId_qIdx -> boolean (selected)
+      examAnswers: {}        // set_part_qIdx -> value
+    };
+
+    function saveState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        window.notebookAppApi.setAppState(appState).catch(function(){});
+      }
+    }
+
+    // =========================================================================
+    // SPEECH SYNTHESIS (Listen / Repeat 5x)
+    // =========================================================================
+    let speechTimer = null;
+    function stopSpeech() {
+      if (speechTimer) { clearTimeout(speechTimer); speechTimer = null; }
+      if (`speechSynthesis` in window) { window.speechSynthesis.cancel(); }
+    }
+
+    function speakText(text, times, btnEl) {
+      stopSpeech();
+      if (!(`speechSynthesis` in window)) {
+        if (btnEl) btnEl.textContent = `الصوت غير مدعوم`;
+        return;
+      }
+      let count = 0;
+      const origLabel = btnEl ? (btnEl.dataset.orig || btnEl.textContent) : ``;
+      if (btnEl && !btnEl.dataset.orig) btnEl.dataset.orig = origLabel;
+
+      function nextUtter() {
+        if (count >= times) {
+          if (btnEl) btnEl.textContent = origLabel;
+          return;
+        }
+        count++;
+        if (btnEl && times > 1) btnEl.textContent = `🔊 ${count}/${times}`;
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = `en-US`;
+        u.rate = 0.88;
+        u.onend = function() {
+          if (count < times) {
+            speechTimer = setTimeout(nextUtter, 450);
+          } else if (btnEl) {
+            btnEl.textContent = origLabel;
+          }
+        };
+        u.onerror = function() {
+          if (btnEl) btnEl.textContent = origLabel;
+        };
+        window.speechSynthesis.speak(u);
+      }
+      nextUtter();
+    }
+
+    // =========================================================================
+    // THEME & NAVIGATION
+    // =========================================================================
+    function applyTheme(theme) {
+      appState.theme = theme;
+      document.documentElement.setAttribute(`data-theme`, theme);
+      const icon = document.getElementById(`theme-icon`);
+      const label = document.getElementById(`theme-label`);
+      if (icon) icon.textContent = theme === `dark` ? `☀️` : `🌙`;
+      if (label) label.textContent = theme === `dark` ? `الوضع النهاري` : `الوضع الليلي`;
+    }
+
+    function toggleTheme() {
+      applyTheme(appState.theme === `dark` ? `light` : `dark`);
+      saveState();
+    }
+
+    function switchMainTab(tabName) {
+      appState.activeTab = tabName;
+      document.querySelectorAll(`.nav-tab`).forEach(function(btn) {
+        btn.classList.toggle(`active`, btn.dataset.tab === tabName);
+      });
+      document.querySelectorAll(`.section-view`).forEach(function(sec) {
+        sec.classList.toggle(`active`, sec.id === `view-` + tabName);
+      });
+      saveState();
+    }
+
+    function jumpToSection(tab, sub) {
+      if (tab === `passages`) {
+        appState.activePassage = Number(sub) || 0;
+        renderPassages();
+      } else if (tab === `grammar`) {
+        appState.grammarMode = sub || `main`;
+        renderGrammar();
+      } else if (tab === `quizzes`) {
+        appState.activeQuizSet = sub || `quiz1`;
+        renderQuizzes();
+      } else if (tab === `mail`) {
+        renderMail();
+      }
+      switchMainTab(tab);
+    }
+
+    // =========================================================================
+    // HOME & PROGRESS KPI
+    // =========================================================================
+    function updateKPIs() {
+      const totalVocab = PASSAGES.reduce(function(s, p) { return s + p.vocab.length; }, 0);
+      const masteredCount = Object.keys(appState.masteredVocab).filter(function(k) { return appState.masteredVocab[k]; }).length;
+
+      let pTotal = 0, pCorrect = 0;
+      PASSAGES.forEach(function(p) {
+        p.tf.forEach(function(q, idx) {
+          pTotal++;
+          const ans = appState.passageAnswers[p.id + `_` + idx];
+          if (ans === q.ans) pCorrect++;
+        });
+      });
+
+      let eTotal = 0, eCorrect = 0;
+      [`quiz1`, `quiz2`, `midterm`].forEach(function(setKey) {
+        const set = QUIZZES[setKey];
+        set.partA.forEach(function(q, idx) {
+          eTotal++;
+          if (appState.examAnswers[setKey + `_A_` + idx] === q.ans) eCorrect++;
+        });
+        set.partB.forEach(function(q, idx) {
+          eTotal++;
+          if (appState.examAnswers[setKey + `_B_` + idx] === q.ans) eCorrect++;
+        });
+      });
+
+      const totalItems = totalVocab + pTotal + eTotal;
+      const doneItems = masteredCount + Object.keys(appState.passageAnswers).length + Object.keys(appState.examAnswers).length;
+      const pct = totalItems ? Math.round((doneItems / totalItems) * 100) : 0;
+
+      const elPct = document.getElementById(`kpi-total-progress`);
+      const elBar = document.getElementById(`progress-bar-fill`);
+      const elSub = document.getElementById(`kpi-progress-sub`);
+      const elVoc = document.getElementById(`kpi-vocab-count`);
+      const elPas = document.getElementById(`kpi-passage-score`);
+      const elExm = document.getElementById(`kpi-exam-score`);
+
+      if (elPct) elPct.textContent = pct + `%`;
+      if (elBar) elBar.style.width = pct + `%`;
+      if (elSub) elSub.textContent = `أنجزت ${doneItems} من ${totalItems} عنصر مذاكرة`;
+      if (elVoc) elVoc.textContent = `${masteredCount} / ${totalVocab}`;
+      if (elPas) elPas.textContent = `${pCorrect} / ${pTotal}`;
+      if (elExm) elExm.textContent = `${eCorrect} / ${eTotal}`;
+    }
+
+    function renderHome() {
+      const tocEl = document.getElementById(`toc-cards`);
+      if (tocEl) {
+        tocEl.innerHTML = TOC_ITEMS.map(function(item) {
+          return `
+            <div class="status-card" style="display:flex; flex-direction:column; justify-content:space-between; gap:var(--space-sm);">
+              <div>
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-xs); margin-bottom:var(--space-xs);">
+                  <span class="chip">${item.sec}</span>
+                  <span class="field-label">${item.badge}</span>
+                </div>
+                <div style="font-weight:700; font-size:1.02rem;">${item.title}</div>
+              </div>
+              <button type="button" class="btn btn-soft btn-sm" onclick="jumpToSection('${item.tab}', '${item.sub}')">افتح القسم</button>
+            </div>
+          `;
+        }).join(``);
+      }
+
+      const notesEl = document.getElementById(`instructor-notes-grid`);
+      if (notesEl) {
+        notesEl.innerHTML = INSTRUCTOR_NOTES.map(function(n) {
+          return `
+            <div class="status-card" data-status="${n.status === `info` ? `` : n.status}">
+              <span class="chip" data-status="${n.status === `info` ? `info` : n.status}" style="margin-bottom:var(--space-xs);">${n.tag}</span>
+              <p style="margin:0; font-weight:600;">${n.text}</p>
+            </div>
+          `;
+        }).join(``);
+      }
+      updateKPIs();
+    }
+
+    function resetAllProgress(btn) {
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `اضغط مرة أخرى لتأكيد المسح`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `إعادة ضبط التقدم`;
+      appState.masteredVocab = {};
+      appState.passageAnswers = {};
+      appState.examAnswers = {};
+      saveState();
+      updateKPIs();
+      renderPassages();
+      renderQuizzes();
+    }
+
+    // =========================================================================
+    // PASSAGES 1-5
+    // =========================================================================
+    function selectPassage(idx) {
+      appState.activePassage = idx;
+      saveState();
+      renderPassages();
+    }
+
+    function selectPassageSubView(view) {
+      appState.passageSubView = view;
+      saveState();
+      renderPassages();
+    }
+
+    function toggleVocabMode(mode) {
+      appState.vocabViewMode = mode;
+      saveState();
+      renderPassages();
+    }
+
+    function toggleMasteredVocab(key) {
+      appState.masteredVocab[key] = !appState.masteredVocab[key];
+      saveState();
+      updateKPIs();
+      renderPassages();
+    }
+
+    function answerPassageTF(pId, qIdx, choice) {
+      appState.passageAnswers[pId + `_` + qIdx] = choice;
+      saveState();
+      updateKPIs();
+      renderPassages();
+    }
+
+    function renderPassages() {
+      const tabsEl = document.getElementById(`passage-subtabs`);
+      if (tabsEl) {
+        tabsEl.innerHTML = PASSAGES.map(function(p, idx) {
+          const active = idx === appState.activePassage ? `active` : ``;
+          const shortName = idx === 4 ? `Passage 5 (Extra)` : `Passage ${idx + 1}`;
+          return `<button type="button" class="sub-tab ${active}" onclick="selectPassage(${idx})">${shortName}</button>`;
+        }).join(``);
+      }
+
+      const mount = document.getElementById(`passage-content-mount`);
+      if (!mount) return;
+      const p = PASSAGES[appState.activePassage] || PASSAGES[0];
+
+      const viewTabs = [
+        { id: `text`, label: `القطعة والترجمة (${p.sentences.length})` },
+        { id: `vocab`, label: `الكلمات والتعبيرات (${p.vocab.length})` },
+        { id: `quiz`, label: `أسئلة الصح والخطأ (${p.tf.length})` }
+      ];
+      if (p.essays.length > 0) {
+        viewTabs.push({ id: `essays`, label: `المقالي / الترجمة (${p.essays.length})` });
+      }
+      if (!viewTabs.some(function(t) { return t.id === appState.passageSubView; })) {
+        appState.passageSubView = `text`;
+      }
+
+      let html = `
+        <div class="status-card" style="margin-bottom:var(--space-md);">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+            <div>
+              <h2 class="en" style="margin:0; font-size:var(--headline-size);">${p.title}</h2>
+              <div class="ar" style="color:var(--on-surface-variant); font-weight:600;">${p.arTitle}</div>
+            </div>
+            <div style="display:flex; gap:var(--space-xs); flex-wrap:wrap;">
+              ${viewTabs.map(function(t) {
+                return `<button type="button" class="btn ${appState.passageSubView === t.id ? `btn-primary` : `btn-outline`} btn-sm" onclick="selectPassageSubView('${t.id}')">${t.label}</button>`;
+              }).join(``)}
+            </div>
+          </div>
+          ${p.note ? `<div class="chip" data-status="warn" style="margin-top:var(--space-sm); white-space:normal;">${p.note}</div>` : ``}
+        </div>
+      `;
+
+      if (appState.passageSubView === `text`) {
+        html += `<div class="panel" style="padding:0;">`;
+        p.sentences.forEach(function(s, sIdx) {
+          html += `
+            <div class="bilingual-row">
+              <div class="en">
+                <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:var(--space-sm);">
+                  <span><strong>${sIdx + 1}.</strong> ${s.en}</span>
+                  <button type="button" class="btn btn-soft btn-sm" onclick="speakText(${JSON.stringify(s.en).replace(/"/g, '&quot;')}, 1, this)" aria-label="استمع للجملة">🔊</button>
+                </div>
+              </div>
+              <div class="ar">${s.ar}</div>
+            </div>
+          `;
+        });
+        html += `</div>`;
+      } else if (appState.passageSubView === `vocab`) {
+        const masteredInP = p.vocab.filter(function(_, i) { return appState.masteredVocab[p.id + `_v_` + i]; }).length;
+        html += `
+          <div class="wash-band" style="margin-bottom:var(--space-md); display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+            <div>
+              <strong>إجمالي الكلمات والتعبيرات: ${p.vocab.length}</strong> — تم حفظ: <span class="chip" data-status="ok">${masteredInP} / ${p.vocab.length}</span>
+            </div>
+            <div style="display:flex; gap:var(--space-xs);">
+              <button type="button" class="btn btn-sm ${appState.vocabViewMode === `cards` ? `btn-primary` : `btn-outline`}" onclick="toggleVocabMode('cards')">بطاقات تفاعلية (Flashcards)</button>
+              <button type="button" class="btn btn-sm ${appState.vocabViewMode === `table` ? `btn-primary` : `btn-outline`}" onclick="toggleVocabMode('table')">عرض الجدول</button>
+            </div>
+          </div>
+        `;
+        if (appState.vocabViewMode === `cards`) {
+          html += `<div class="vocab-grid">`;
+          p.vocab.forEach(function(pair, vIdx) {
+            const key = p.id + `_v_` + vIdx;
+            const isM = !!appState.masteredVocab[key];
+            const safeEn = pair[0].replace(/'/g, `\\'`);
+            html += `
+              <div class="flashcard ${isM ? `mastered` : ``}">
+                <div>
+                  <div class="flashcard-word">${pair[0]}</div>
+                  <div class="flashcard-meaning">${pair[1]}</div>
+                </div>
+                <div class="flashcard-actions">
+                  <button type="button" class="btn btn-soft btn-sm" onclick="speakText('${safeEn}', 1, this)">🔊 استمع</button>
+                  <button type="button" class="btn btn-outline btn-sm" onclick="speakText('${safeEn}', 5, this)">🔁 تكرار 5x</button>
+                  <button type="button" class="btn btn-sm ${isM ? `btn-primary` : `btn-outline`}" onclick="toggleMasteredVocab('${key}')">${isM ? `✓ محفوظة` : `حفظ`}</button>
+                </div>
+              </div>
+            `;
+          });
+          html += `</div>`;
+        } else {
+          html += `<div class="panel data-table-wrap"><table class="data-table"><thead><tr><th>#</th><th>English</th><th>العربية</th><th>استماع</th></tr></thead><tbody>`;
+          p.vocab.forEach(function(pair, vIdx) {
+            const safeEn = pair[0].replace(/'/g, `\\'`);
+            html += `
+              <tr>
+                <td>${vIdx + 1}</td>
+                <td class="en"><strong>${pair[0]}</strong></td>
+                <td>${pair[1]}</td>
+                <td>
+                  <button type="button" class="btn btn-soft btn-sm" onclick="speakText('${safeEn}', 1, this)">🔊</button>
+                  <button type="button" class="btn btn-outline btn-sm" onclick="speakText('${safeEn}', 5, this)">5x</button>
+                </td>
+              </tr>
+            `;
+          });
+          html += `</tbody></table></div>`;
+        }
+      } else if (appState.passageSubView === `quiz`) {
+        p.tf.forEach(function(item, qIdx) {
+          const userAns = appState.passageAnswers[p.id + `_` + qIdx];
+          const answered = userAns !== undefined;
+          const isOk = userAns === item.ans;
+          html += `
+            <div class="q-card">
+              <div class="en" style="font-weight:700; font-size:1.05rem;">${qIdx + 1}. ${item.q}</div>
+              <div class="q-options">
+                <button type="button" class="opt-btn ${answered ? (item.ans === true ? `correct` : (userAns === true ? `wrong` : ``)) : ``}" onclick="answerPassageTF('${p.id}', ${qIdx}, true)">✓ TRUE (صح)</button>
+                <button type="button" class="opt-btn ${answered ? (item.ans === false ? `correct` : (userAns === false ? `wrong` : ``)) : ``}" onclick="answerPassageTF('${p.id}', ${qIdx}, false)">✗ FALSE (خطأ)</button>
+              </div>
+              ${answered ? `
+                <div class="q-feedback ${isOk ? `ok` : `err`}">
+                  <div><strong>${isOk ? `إجابة صحيحة! ✓` : `إجابة خاطئة! ✗`}</strong> — الإجابة: <strong>${item.ans ? `TRUE (صح)` : `FALSE (خطأ)`}</strong></div>
+                  <div style="margin-top:0.3rem;">${item.ar}</div>
+                  ${item.corr ? `<div class="en" style="margin-top:0.35rem;"><strong>Correction:</strong> ${item.corr}</div>` : ``}
+                </div>
+              ` : ``}
+            </div>
+          `;
+        });
+      } else if (appState.passageSubView === `essays`) {
+        html += `<div class="chip" data-status="warn" style="margin-bottom:var(--space-md); white-space:normal;">تنويه هام: الدكتور مقالش إن في أسئلة مقالي شبه دي هتيجي في الامتحان</div>`;
+        p.essays.forEach(function(es, eIdx) {
+          html += `
+            <details class="essay-box" ${eIdx === 0 ? `open` : ``}>
+              <summary><span>${es.q}</span><span class="chip">اضغط لعرض الإجابة</span></summary>
+              <div style="margin-top:var(--space-md); padding-top:var(--space-sm); border-top:var(--card-border);">
+                <div class="en" style="font-weight:600; margin-bottom:var(--space-sm);">${es.en}</div>
+                <div class="ar" style="color:var(--on-surface-variant);">${es.ar}</div>
+              </div>
+            </details>
+          `;
+        });
+      }
+
+      mount.innerHTML = html;
+    }
+
+    // =========================================================================
+    // GRAMMAR & EXTRA GRAMMAR
+    // =========================================================================
+    function switchGrammarMode(mode) {
+      appState.grammarMode = mode;
+      saveState();
+      renderGrammar();
+    }
+
+    function renderGrammar() {
+      const btnMain = document.getElementById(`gram-tab-main`);
+      const btnExt = document.getElementById(`gram-tab-extra`);
+      if (btnMain) btnMain.classList.toggle(`active`, appState.grammarMode === `main`);
+      if (btnExt) btnExt.classList.toggle(`active`, appState.grammarMode === `extra`);
+
+      const mount = document.getElementById(`grammar-content-mount`);
+      if (!mount) return;
+
+      if (appState.grammarMode === `main`) {
+        mount.innerHTML = `
+          <div class="status-card" data-status="alert" style="margin-bottom:var(--space-lg);">
+            <strong>تنويه هام:</strong> الدكتور مقالش على جرامر معين نذاكره وقال ذاكروا أسئلة الجرامر الي ف الكويزات و الميد تيرم بس (هتلاقوها في تبويب الكويزات). ولكن انا حاطت دة للي حابب يفهم ويذاكر التراكمي والي خدناه السنادي.
+          </div>
+
+          <!-- Basics -->
+          <div class="panel" style="margin-bottom:var(--space-lg);">
+            <h2 style="margin-top:0;">أولاً: الأساسيات — Basics</h2>
+            <p><strong>الفكرة ببساطة:</strong> أي جملة إنجليزية في الدنيا بتبدأ بـ (فاعل Subject) + (فعل Verb). لو مفيش فعل حركة، بنستخدم (<bdi dir="ltr">am / is / are</bdi>) في المضارع و (<bdi dir="ltr">was / were</bdi>) في الماضي.</p>
+            <div class="data-table-wrap">
+              <table class="data-table">
+                <thead><tr><th>الضمير (Pronoun)</th><th>المعنى</th><th>المضارع (to be)</th><th>الماضي (to be)</th><th>المضارع (to have)</th></tr></thead>
+                <tbody>
+                  <tr><td class="en"><strong>I</strong></td><td>أنا</td><td class="en">am</td><td class="en">was</td><td class="en">have</td></tr>
+                  <tr><td class="en"><strong>He / She / It</strong></td><td>هو / هي / غير عاقل</td><td class="en">is</td><td class="en">was</td><td class="en">has</td></tr>
+                  <tr><td class="en"><strong>We / You / They</strong></td><td>نحن / أنت / هم</td><td class="en">are</td><td class="en">were</td><td class="en">have</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card-grid" style="margin-bottom:var(--space-lg);">
+            <div class="status-card">
+              <h3 style="margin-top:0;">1. المضارع البسيط — Present Simple (زمن العادة والحقيقة)</h3>
+              <p><strong>امتى نستخدمه؟</strong> لما نتكلم عن حاجة بتحصل دايماً (عادة / روتين يومي) أو حقيقة ثابتة (زي إن الشمس بتشرق من الشرق، أو إن السياحة بتعبر الحدود).</p>
+              <p><strong>القاعدة السحرية (قاعدة الـ S):</strong> مع (<bdi dir="ltr">He / She / It</bdi>) حط للفعل (<bdi dir="ltr">s / es / ies</bdi>). مع (<bdi dir="ltr">I / We / You / They</bdi>) سيب الفعل سادة (المصدر) زي ما هو!</p>
+              <p><strong>النفي والسؤال:</strong> بنستخدم (<bdi dir="ltr">do / don't</bdi>) مع (<bdi dir="ltr">I / We / You / They</bdi>)، و (<bdi dir="ltr">does / doesn't</bdi>) مع (<bdi dir="ltr">He / She / It</bdi>) ونشيل الـ s من الفعل!</p>
+              <p><strong>الكلمات الدالة:</strong> <span class="en">always (دائماً) – usually (عادةً) – often (غالباً) – sometimes (أحياناً) – never (أبداً) – every day/week (كل يوم/أسبوع)</span>.</p>
+              <div class="wash-band" style="padding:var(--space-sm) var(--space-md);">
+                <div class="en"><strong>ex:</strong> Tourists usually travel for leisure.</div>
+                <div>(السياح عادة يسافرون للترفيه.)</div>
+                <div class="en" style="margin-top:0.35rem;"><strong>ex:</strong> He works in a hotel. / He doesn't work on Friday.</div>
+                <div>(هو يعمل في فندق. / لا يعمل يوم الجمعة.)</div>
+              </div>
+            </div>
+
+            <div class="status-card">
+              <h3 style="margin-top:0;">2. المضارع المستمر — Present Continuous (زمن اللحظة الحالية)</h3>
+              <p><strong>امتى نستخدمه؟</strong> لما توصف حاجة شغالة (دلوقتي حالا) وقت ما إنت بتتكلم.</p>
+              <p><strong>القاعدة:</strong> (<bdi dir="ltr">am / is / are</bdi>) + الفعل + (<bdi dir="ltr">ing</bdi>). في النفي بنحط (<bdi dir="ltr">not</bdi>) بعد (<bdi dir="ltr">am / is / are</bdi>)، وفي السؤال بنعكسهم ونبدأ بيهم.</p>
+              <p><strong>الكلمات الدالة:</strong> <span class="en">now (الآن) – right now (في هذه اللحظة) – at the moment (حالياً) – look! (انظر!) – listen! (استمع!)</span>.</p>
+              <div class="wash-band" style="padding:var(--space-sm) var(--space-md);">
+                <div class="en"><strong>ex:</strong> The plane is flying overhead right now.</div>
+                <div>(الطائرة تحلق فوقنا الآن.)</div>
+                <div class="en" style="margin-top:0.35rem;"><strong>ex:</strong> They are staying at a five-star hotel.</div>
+                <div>(هم يقيمون حاليا في فندق خمس نجوم.)</div>
+              </div>
+            </div>
+
+            <div class="status-card">
+              <h3 style="margin-top:0;">3. المضارع التام — Present Perfect (الجسر بين الماضي والحاضر)</h3>
+              <p><strong>امتى نستخدمه؟</strong> لما حاجة حصلت في الماضي ولسه أثرها موجود دلوقتي، أو حصلت من غير ما نحدد وقتها بالظبط، أو لسه خلصانة حالا.</p>
+              <p><strong>القاعدة:</strong> (<bdi dir="ltr">have / has</bdi>) + التصريف الثالث للفعل (<bdi dir="ltr">P.P</bdi>). مع (<bdi dir="ltr">He/She/It</bdi>) نستخدم (<bdi dir="ltr">has</bdi>)، ومع الباقي (<bdi dir="ltr">have</bdi>).</p>
+              <p><strong>الكلمات الدالة:</strong> <span class="en">already (بالفعل) – just (توا) – yet (بعد في النفي والسؤال) – ever (هل سبق) – never (أبدا) – since (منذ) – for (لمدة)</span>.</p>
+              <div class="wash-band" style="padding:var(--space-sm) var(--space-md);">
+                <div class="en"><strong>ex:</strong> Globalization has made tourism popular.</div>
+                <div>(العولمة جعلت السياحة شائعة — ولسه الأثر موجود.)</div>
+                <div class="en" style="margin-top:0.35rem;"><strong>ex:</strong> I have just arrived at the airport.</div>
+                <div>(لقد وصلت توا إلى المطار.)</div>
+              </div>
+            </div>
+
+            <div class="status-card">
+              <h3 style="margin-top:0;">4. الماضي البسيط — Past Simple (زمن القصة والحدث اللي خلص)</h3>
+              <p><strong>امتى نستخدمه؟</strong> لما تحكي عن حاجة بدأت وخلصت تماما في الماضي في وقت معروف.</p>
+              <p><strong>القاعدة:</strong> التصريف الثاني للفعل. لو فعل عادي (منتظم) حط له (<bdi dir="ltr">ed</bdi>) زي (<bdi dir="ltr">visited / worked</bdi>). لو فعل شاذ احفظه زي (<bdi dir="ltr">go → went / see → saw / buy → bought</bdi>).</p>
+              <p><strong>النفي والسؤال:</strong> بنستخدم (<bdi dir="ltr">didn't / Did</bdi>) + (المصدر).</p>
+              <p><strong>الكلمات الدالة:</strong> <span class="en">yesterday (أمس) – ago (منذ) – last week/year (الأسبوع/العام الماضي) – in 2010 (سنة في الماضي)</span>.</p>
+              <div class="wash-band" style="padding:var(--space-sm) var(--space-md);">
+                <div class="en"><strong>ex:</strong> In 2010, tourism reached US$919B.</div>
+                <div>(في عام 2010، وصلت السياحة إلى 919 مليار دولار.)</div>
+                <div class="en" style="margin-top:0.35rem;"><strong>ex:</strong> Did you visit the museum yesterday? No, I didn't visit it.</div>
+                <div>(هل زرت المتحف أمس؟ لا، لم أزره.)</div>
+              </div>
+            </div>
+
+            <div class="status-card">
+              <h3 style="margin-top:0;">5. الماضي المستمر — Past Continuous (فيلم كان شغال في الماضي)</h3>
+              <p><strong>امتى نستخدمه؟</strong> لما تحكي إن في حاجة كانت مستمرة في وقت معين في الماضي، أو لما حدث طويل (ماضي مستمر) يقطعه حدث قصير مفاجئ (ماضي بسيط).</p>
+              <p><strong>القاعدة:</strong> (<bdi dir="ltr">was / were</bdi>) + الفعل + (<bdi dir="ltr">ing</bdi>). مع (<bdi dir="ltr">I/He/She/It</bdi>) نستخدم (<bdi dir="ltr">was</bdi>)، ومع (<bdi dir="ltr">We/You/They</bdi>) نستخدم (<bdi dir="ltr">were</bdi>).</p>
+              <p><strong>الكلمات الدالة:</strong> <span class="en">while / as (بينما — ييجي بعدها ماضي مستمر) – when (عندما — ييجي بعدها ماضي بسيط غالبا)</span>.</p>
+              <div class="wash-band" style="padding:var(--space-sm) var(--space-md);">
+                <div class="en"><strong>ex:</strong> While I was booking the flight, the power went out.</div>
+                <div>(بينما كنت أحجز الرحلة، انقطعت الكهرباء.)</div>
+              </div>
+            </div>
+
+            <div class="status-card">
+              <h3 style="margin-top:0;">6. الماضي التام — Past Perfect (الأقدم في الماضي)</h3>
+              <p><strong>امتى نستخدمه؟</strong> لما يكون عندك حدثين الاتنين في الماضي. الحدث الأول (الأقدم اللي خلص الأول) يبقى ماضي تام، والحدث الثاني (الأحدث) يبقى ماضي بسيط.</p>
+              <p><strong>القاعدة:</strong> (<bdi dir="ltr">had</bdi>) + التصريف الثالث للفعل (<bdi dir="ltr">P.P</bdi>) — مع كل الضمائر بلا استثناء.</p>
+              <p><strong>الكلمات الدالة:</strong> <span class="en">before (قبل) – after (بعد) – by 2016 (بحلول عام في الماضي)</span>.</p>
+              <div class="wash-band" style="padding:var(--space-sm) var(--space-md);">
+                <div class="en"><strong>ex:</strong> By 2016, that number had risen to 1,235 million.</div>
+                <div>(بحلول عام 2016، كان هذا الرقم قد ارتفع إلى 1,235 مليونا.)</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 7. Passive Voice -->
+          <div class="panel" style="margin-bottom:var(--space-lg);">
+            <h3 style="margin-top:0;">7. المبني للمجهول — Passive Voice (المفعول هو البطل)</h3>
+            <p><strong>الفكرة ببساطة:</strong> في الجملة العادية (المبني للمعلوم) بنهتم بـ (مين عمل الحاجة). في المبني للمجهول (Passive) الفاعل مش مهم أو مش معروف، فبنجيب (المفعول به) نحطه في أول الجملة!</p>
+            <p><strong>القاعدة الذهبية في كل الأزمنة:</strong> (المفعول به) + (<bdi dir="ltr">verb to be</bdi> في نفس زمن الجملة) + (التصريف الثالث للفعل <bdi dir="ltr">P.P</bdi>).</p>
+            <div class="data-table-wrap">
+              <table class="data-table">
+                <thead><tr><th>الزمن (Tense)</th><th>شكل المبني للمجهول (Passive)</th><th>مثال (Example)</th></tr></thead>
+                <tbody>
+                  <tr><td>المضارع البسيط</td><td class="en">am / is / are + P.P</td><td class="en">Flights are arranged by groups.</td></tr>
+                  <tr><td>الماضي البسيط</td><td class="en">was / were + P.P</td><td class="en">The hotel was built in 2020.</td></tr>
+                  <tr><td>المضارع التام</td><td class="en">have / has been + P.P</td><td class="en">The rooms have been cleaned.</td></tr>
+                  <tr><td>مع <bdi dir="ltr">can / will</bdi></td><td class="en">can / will + be + P.P</td><td class="en">The number can be increased.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- 8. Offers & Requests -->
+          <div class="panel" style="margin-bottom:var(--space-lg);">
+            <h3 style="margin-top:0;">8. العرض والطلب — Offers & Requests (الذوق والأدب في السياحة والفنادق)</h3>
+            <p><strong>الفرق بين العرض والطلب بسيط جداً:</strong> في العرض (Offer) إنت بتعرض مساعدة على حد (تحب أساعدك؟). في الطلب (Request) إنت بتطلب حاجة من حد (ممكن تساعدني؟).</p>
+            <div class="data-table-wrap">
+              <table class="data-table">
+                <thead><tr><th>النوع</th><th>التركيب (Pattern)</th><th>مثال (Example)</th></tr></thead>
+                <tbody>
+                  <tr><td>عرض (Offer)</td><td><bdi dir="ltr">Would you like</bdi> + اسم / <bdi dir="ltr">to</bdi> + فعل؟</td><td class="en">Would you like some coffee?</td></tr>
+                  <tr><td>عرض (Offer)</td><td><bdi dir="ltr">Can I / May I / Shall I</bdi> + مصدر؟</td><td class="en">Can I help you with your bags?</td></tr>
+                  <tr><td>طلب (Request)</td><td><bdi dir="ltr">Could you</bdi> + مصدر؟ (الأكثر أدبا)</td><td class="en">Could you give me the menu, please?</td></tr>
+                  <tr><td>طلب (Request)</td><td><bdi dir="ltr">Would you mind</bdi> + (<bdi dir="ltr">V-ing</bdi>)؟</td><td class="en">Would you mind closing the door?</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Quick Summary Table -->
+          <div class="wash-band">
+            <h3 style="margin-top:0;">ملخص سريع في جدول واحد (للمراجعة ليلة الامتحان)</h3>
+            <div class="data-table-wrap">
+              <table class="data-table">
+                <thead><tr><th>الزمن</th><th>الاستخدام باختصار</th><th>التركيب</th><th>أشهر كلمة دالة</th></tr></thead>
+                <tbody>
+                  <tr><td class="en">Present Simple</td><td>عادة / حقيقة</td><td class="en">V / V+s</td><td class="en">usually, every day</td></tr>
+                  <tr><td class="en">Present Continuous</td><td>بيحصل دلوقتي</td><td class="en">am/is/are + V-ing</td><td class="en">now, right now</td></tr>
+                  <tr><td class="en">Present Perfect</td><td>حصل وأثره موجود</td><td class="en">have/has + P.P</td><td class="en">just, already, since, for</td></tr>
+                  <tr><td class="en">Past Simple</td><td>حصل وخلص في الماضي</td><td class="en">V2 (ed / شاذ)</td><td class="en">yesterday, ago, in 2010</td></tr>
+                  <tr><td class="en">Past Continuous</td><td>كان مستمر في الماضي</td><td class="en">was/were + V-ing</td><td class="en">while, when</td></tr>
+                  <tr><td class="en">Past Perfect</td><td>الأقدم بين حدثين</td><td class="en">had + P.P</td><td class="en">after, before, by + سنة</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      } else {
+        mount.innerHTML = `
+          <div class="status-card" data-status="warn" style="margin-bottom:var(--space-lg);">
+            <strong>تنويه:</strong> الجرامر دة مش من ضمن الأساسيات اللي ممكن تحتاجها للامتحان بس حاطه للي حابب يفهم أكتر.
+          </div>
+          <div class="card-grid">
+            <div class="panel">
+              <h3 style="margin-top:0;">1. أدوات النكرة والمعرفة — Articles (a / an / the)</h3>
+              <table class="data-table">
+                <thead><tr><th>الأداة</th><th>الاستخدام</th><th>مثال</th></tr></thead>
+                <tbody>
+                  <tr><td class="en"><strong>a</strong></td><td>قبل اسم مفرد نكرة يبدأ بحرف ساكن</td><td class="en">a hotel / a tourist / a flight</td></tr>
+                  <tr><td class="en"><strong>an</strong></td><td>قبل اسم مفرد نكرة يبدأ بصوت متحرك (a, e, i, o, u)</td><td class="en">an airport / an order / an island</td></tr>
+                  <tr><td class="en"><strong>the</strong></td><td>حاجة محددة، أو وحيدة في الكون أو للمعرفة (أو اتذكرت قبل كده)</td><td class="en">the sun / the F&B department / the USA</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="panel">
+              <h3 style="margin-top:0;">2. الأسماء المعدودة وغير المعدودة — Countable & Uncountable</h3>
+              <p><strong>القاعدة ببساطة:</strong> المعدود (ينفع نجمعه زي <bdi dir="ltr">hotels / tourists</bdi>)، غير المعدود (يعامل معاملة المفرد زي <bdi dir="ltr">food / water / money / information</bdi>).</p>
+              <table class="data-table">
+                <thead><tr><th>الكمية</th><th>مع المعدود (Countable)</th><th>مع غير المعدود (Uncountable)</th></tr></thead>
+                <tbody>
+                  <tr><td>كثير</td><td class="en">many (many tourists)</td><td class="en">much (much water)</td></tr>
+                  <tr><td>قليل</td><td class="en">a few (a few flights)</td><td class="en">a little (a little time)</td></tr>
+                  <tr><td>بعض / أي</td><td><bdi dir="ltr">some</bdi> (إثبات) / <bdi dir="ltr">any</bdi> (نفي وسؤال)</td><td><bdi dir="ltr">some</bdi> (إثبات) / <bdi dir="ltr">any</bdi> (نفي وسؤال)</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="panel">
+              <h3 style="margin-top:0;">3. حروف الجر للزمان والمكان — Prepositions (in / on / at)</h3>
+              <table class="data-table">
+                <thead><tr><th>الحرف</th><th>للزمان (Time)</th><th>للمكان (Place)</th></tr></thead>
+                <tbody>
+                  <tr><td><bdi dir="ltr">in</bdi> (الأكبر)</td><td>السنين والشهور والفصول (<bdi dir="ltr">in 2010 / in July</bdi>)</td><td>الدول والمدن والأماكن المغلقة (<bdi dir="ltr">in Egypt / in a hotel</bdi>)</td></tr>
+                  <tr><td><bdi dir="ltr">on</bdi> (الأوسط)</td><td>الأيام والتواريخ (<bdi dir="ltr">on Friday / on May 5</bdi>)</td><td>الأسطح والشوارع (<bdi dir="ltr">on the table / on a plane</bdi>)</td></tr>
+                  <tr><td><bdi dir="ltr">at</bdi> (الأدق)</td><td>الساعات واللحظات (<bdi dir="ltr">at 5 PM / at night</bdi>)</td><td>نقاط وأماكن محددة (<bdi dir="ltr">at the airport / at home</bdi>)</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="panel">
+              <h3 style="margin-top:0;">4. المقارنة والتفضيل — Comparatives & Superlatives</h3>
+              <table class="data-table">
+                <thead><tr><th>نوع الصفة</th><th>المقارنة بين اتنين (Comparative)</th><th>التفضيل على الكل (Superlative)</th></tr></thead>
+                <tbody>
+                  <tr><td>قصيرة (مقطع واحد)</td><td>صفة + <bdi dir="ltr">er + than (larger than)</bdi></td><td class="en">the + صفة + est (the largest)</td></tr>
+                  <tr><td>طويلة (أكثر من مقطع)</td><td><bdi dir="ltr">more</bdi> + صفة + <bdi dir="ltr">than (more popular than)</bdi></td><td><bdi dir="ltr">the most</bdi> + صفة (<bdi dir="ltr">the most popular</bdi>)</td></tr>
+                  <tr><td>شاذة (احفظها)</td><td class="en">good → better / bad → worse</td><td class="en">good → the best / bad → the worst</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="panel">
+              <h3 style="margin-top:0;">5. الأفعال الناقصة — Modal Verbs (بيجي بعدهم المصدر)</h3>
+              <table class="data-table">
+                <thead><tr><th>الفعل الناقص</th><th>المعنى / الاستخدام</th><th>مثال</th></tr></thead>
+                <tbody>
+                  <tr><td class="en">can / could</td><td>القدرة / الطلب المهذب</td><td class="en">Could you help me, please?</td></tr>
+                  <tr><td class="en">must / have to</td><td>إلزام وضرورة</td><td class="en">You must follow the rules.</td></tr>
+                  <tr><td class="en">should</td><td>نصيحة</td><td class="en">You should study regularly.</td></tr>
+                  <tr><td class="en">may / might</td><td>احتمال / إذن مهذب</td><td class="en">It may rain tomorrow.</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="panel">
+              <h3 style="margin-top:0;">6. قاعدة إذا الشرطية — Conditionals (Zero, 1st & 2nd)</h3>
+              <table class="data-table">
+                <thead><tr><th>النوع</th><th>التركيب</th><th>الاستخدام / المثال</th></tr></thead>
+                <tbody>
+                  <tr><td>Zero (الصفرية)</td><td><bdi dir="ltr">If</bdi> + مضارع بسيط، مضارع بسيط</td><td>حقيقة علمية: <bdi dir="ltr">If you heat ice, it melts.</bdi></td></tr>
+                  <tr><td>1st (الأولى)</td><td><bdi dir="ltr">If</bdi> + مضارع بسيط، <bdi dir="ltr">will</bdi> + مصدر</td><td>محتمل الحدوث: <bdi dir="ltr">If you study, you will pass.</bdi></td></tr>
+                  <tr><td>2nd (الثانية)</td><td><bdi dir="ltr">If</bdi> + ماضي بسيط، <bdi dir="ltr">would</bdi> + مصدر</td><td>تخيلي: <bdi dir="ltr">If I had money, I would travel.</bdi></td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="panel">
+              <h3 style="margin-top:0;">7. أدوات الربط — Linkers & Conjunctions</h3>
+              <table class="data-table">
+                <thead><tr><th>الأداة</th><th>يأتي بعدها</th><th>المعنى / المثال</th></tr></thead>
+                <tbody>
+                  <tr><td class="en">although / even though</td><td>جملة كاملة (فاعل + فعل)</td><td>بالرغم من: <bdi dir="ltr">Although it rained, we went out.</bdi></td></tr>
+                  <tr><td class="en">despite / in spite of</td><td>اسم أو (<bdi dir="ltr">V-ing</bdi>)</td><td>بالرغم من: <bdi dir="ltr">Despite the rain, we went out.</bdi></td></tr>
+                  <tr><td class="en">because</td><td>جملة كاملة (فاعل + فعل)</td><td>لأن: <bdi dir="ltr">I stayed home because it was cold.</bdi></td></tr>
+                  <tr><td class="en">because of</td><td>اسم أو (<bdi dir="ltr">V-ing</bdi>)</td><td>بسبب: <bdi dir="ltr">Flights stopped because of the storm.</bdi></td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="panel">
+              <h3 style="margin-top:0;">8. ضمائر الوصل — Relative Pronouns</h3>
+              <table class="data-table">
+                <thead><tr><th>الضمير</th><th>لـ</th><th>مثال</th></tr></thead>
+                <tbody>
+                  <tr><td class="en">who</td><td>العاقل (الأشخاص)</td><td class="en">Tourists who travel abroad...</td></tr>
+                  <tr><td class="en">which / that</td><td>غير العاقل (الأشياء)</td><td class="en">A flight which crosses borders...</td></tr>
+                  <tr><td class="en">where</td><td>المكان</td><td class="en">A hotel where guests stay...</td></tr>
+                  <tr><td class="en">whose</td><td>الملكية</td><td class="en">A tourist whose bag was lost...</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="panel">
+              <h3 style="margin-top:0;">9. المستقبل — Future (will vs going to)</h3>
+              <table class="data-table">
+                <thead><tr><th>الصيغة</th><th>إمتى نستخدمها؟</th><th>مثال</th></tr></thead>
+                <tbody>
+                  <tr><td class="en">will + مصدر</td><td>قرار سريع / توقع بدون دليل / وعد</td><td class="en">I will open the door for you.</td></tr>
+                  <tr><td class="en">am/is/are going to + مصدر</td><td>خطة مسبقة / نية / توقع بدليل</td><td class="en">We are going to visit Luxor next week.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    // =========================================================================
+    // FORMAL MAIL
+    // =========================================================================
+    function selectMailTab(id) {
+      appState.activeMailTab = id;
+      saveState();
+      renderMail();
+    }
+
+    function toggleMailAr() {
+      appState.showMailAr = !appState.showMailAr;
+      saveState();
+      renderMail();
+    }
+
+    function copyMailText(text, btn) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function() {
+          const orig = btn.textContent;
+          btn.textContent = `✓ تم النسخ!`;
+          setTimeout(function() { btn.textContent = orig; }, 1600);
+        }).catch(function() {
+          btn.textContent = `حدد النص وانسخه`;
+        });
+      }
+    }
+
+    function copyMailBox(elId, btn) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      copyMailText(el.textContent, btn);
+    }
+
+    function speakSampleMail(btn) {
+      const el = document.getElementById(`sample-mail-en`);
+      if (!el) return;
+      speakText(el.textContent, 1, btn);
+    }
+
+    function updateMailBuilder() {
+      const titleEl = document.getElementById(`mb-title`);
+      const recEl = document.getElementById(`mb-recipient`);
+      const topicEl = document.getElementById(`mb-topic`);
+      const bodyEl = document.getElementById(`mb-body`);
+      const nameEl = document.getElementById(`mb-name`);
+      const outEl = document.getElementById(`mb-preview`);
+      if (!outEl) return;
+
+      const t = titleEl ? titleEl.value : `Dr.`;
+      const r = (recEl && recEl.value.trim()) ? recEl.value.trim() : `Ahmed`;
+      const top = topicEl ? topicEl.value : `my study in the hospitality field`;
+      const b = (bodyEl && bodyEl.value.trim()) ? bodyEl.value.trim() : `[Write your 6 sentences about hospitality here — remember: no contractions like I'm, use I am!]`;
+      const n = (nameEl && nameEl.value.trim()) ? nameEl.value.trim() : `[Your Name — ask invigilator first!]`;
+
+      outEl.textContent = `Dear ${t} ${r},\nI wish my mail finds you well.\nI am writing this mail to inform you about ${top}.\n${b}\n\nI look forward to hearing from you.\nBest regards,\n${n}`;
+    }
+
+    function renderMail() {
+      const tplEl = document.getElementById(`fixed-template-box`);
+      if (tplEl) tplEl.textContent = FORMAL_MAIL_DATA.templateLines.join(`\n`);
+
+      const notesEl = document.getElementById(`mail-notes-list`);
+      if (notesEl) {
+        notesEl.innerHTML = FORMAL_MAIL_DATA.notes.map(function(n) {
+          return `<li style="margin-bottom:0.45rem;">${n}</li>`;
+        }).join(``);
+      }
+
+      const sample = FORMAL_MAIL_DATA.samples.find(function(s) { return s.id === appState.activeMailTab; }) || FORMAL_MAIL_DATA.samples[0];
+
+      const toggleBtn = document.getElementById(`mail-ar-toggle-btn`);
+      if (toggleBtn) {
+        toggleBtn.textContent = appState.showMailAr ? `إخفاء الترجمة العربية` : `إظهار الترجمة العربية`;
+      }
+
+      const subtabsEl = document.getElementById(`mail-subtabs`);
+      if (subtabsEl) {
+        subtabsEl.innerHTML = FORMAL_MAIL_DATA.samples.map(function(s) {
+          return `<button type="button" class="sub-tab ${s.id === sample.id ? `active` : ``}" onclick="selectMailTab('${s.id}')">${s.label}</button>`;
+        }).join(``);
+      }
+
+      const enEl = document.getElementById(`sample-mail-en`);
+      if (enEl) enEl.textContent = sample.en;
+
+      const arCol = document.getElementById(`mail-ar-col`);
+      const arLabel = document.getElementById(`mail-ar-label`);
+      const arText = document.getElementById(`mail-ar-text`);
+      if (arCol) arCol.classList.toggle(`hidden`, !appState.showMailAr);
+      if (arLabel) arLabel.textContent = sample.arLabel;
+      if (arText) arText.textContent = sample.ar;
+
+      updateMailBuilder();
+    }
+
+    // =========================================================================
+    // QUIZZES & MIDTERM EXAM SIMULATOR
+    // =========================================================================
+    function switchQuizSet(setKey) {
+      appState.activeQuizSet = setKey;
+      saveState();
+      renderQuizzes();
+    }
+
+    function toggleQuizStudyMode() {
+      appState.quizStudyMode = !appState.quizStudyMode;
+      saveState();
+      renderQuizzes();
+    }
+
+    function answerExam(setKey, part, idx, val) {
+      appState.examAnswers[setKey + `_` + part + `_` + idx] = val;
+      saveState();
+      updateKPIs();
+      renderQuizzes();
+    }
+
+    function renderQuizzes() {
+      document.querySelectorAll(`#quiz-subtabs .sub-tab`).forEach(function(btn) {
+        btn.classList.toggle(`active`, btn.dataset.qset === appState.activeQuizSet);
+      });
+
+      const mount = document.getElementById(`quiz-content-mount`);
+      if (!mount) return;
+      const setKey = appState.activeQuizSet;
+      const set = QUIZZES[setKey] || QUIZZES.quiz1;
+
+      let answered = 0, correct = 0;
+      set.partA.forEach(function(q, i) {
+        const a = appState.examAnswers[setKey + `_A_` + i];
+        if (a !== undefined) { answered++; if (a === q.ans) correct++; }
+      });
+      set.partB.forEach(function(q, i) {
+        const a = appState.examAnswers[setKey + `_B_` + i];
+        if (a !== undefined) { answered++; if (a === q.ans) correct++; }
+      });
+
+      let html = `
+        <div class="status-card" data-status="alert" style="margin-bottom:var(--space-md);">
+          <strong>تنويه:</strong> أسألة الكويزات والميد تيرم كتير منها ملوش علاقة بموضوعات المنهج ف لازم تتحفظ كويس — أسئلة الجرامر مميزة عن غيرها بـ <strong>اللون الأحمر</strong> وتحتها شرحها.
+        </div>
+
+        <div class="wash-band" style="margin-bottom:var(--space-lg); display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+          <div>
+            <h2 style="margin:0;">${set.title}</h2>
+            <div>النتيجة الحالية: <span class="chip" data-status="ok">${correct} / 20</span> (تم حل ${answered} من 20)</div>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" onclick="toggleQuizStudyMode()">
+            ${appState.quizStudyMode ? `العودة لوضع الاختبار التفاعلي` : `عرض جميع الإجابات للحفظ المباشر`}
+          </button>
+        </div>
+
+        <h3 style="margin-bottom:var(--space-sm);">Part A: True or False (10 أسئلة)</h3>
+      `;
+
+      set.partA.forEach(function(item, idx) {
+        const userAns = appState.examAnswers[setKey + `_A_` + idx];
+        const showAns = appState.quizStudyMode || userAns !== undefined;
+        const isOk = userAns === item.ans;
+        html += `
+          <div class="q-card ${item.isGrammar ? `is-grammar` : ``}">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-xs); margin-bottom:var(--space-xs);">
+              <span class="field-label">Question ${idx + 1}</span>
+              ${item.isGrammar ? `<span class="chip" data-status="alert">سؤال جرامر</span>` : ``}
+            </div>
+            <div class="en" style="font-weight:700; font-size:1.05rem;">${idx + 1}. ${item.q}</div>
+            <div class="q-options">
+              <button type="button" class="opt-btn ${showAns ? (item.ans === true ? `correct` : (userAns === true ? `wrong` : ``)) : ``}" onclick="answerExam('${setKey}', 'A', ${idx}, true)">✓ TRUE (صح)</button>
+              <button type="button" class="opt-btn ${showAns ? (item.ans === false ? `correct` : (userAns === false ? `wrong` : ``)) : ``}" onclick="answerExam('${setKey}', 'A', ${idx}, false)">✗ FALSE (خطأ)</button>
+            </div>
+            ${showAns ? `
+              <div class="q-feedback ${userAns === undefined ? `` : (isOk ? `ok` : `err`)}">
+                <div><strong>${userAns === undefined ? `الإجابة النموذجية:` : (isOk ? `إجابة صحيحة! ✓` : `إجابة خاطئة! ✗`)}</strong> ${item.ans ? `TRUE (صح)` : `FALSE (خطأ)`}</div>
+                <div style="margin-top:0.3rem;">${item.ar}</div>
+                ${item.corr ? `<div class="en" style="margin-top:0.3rem;"><strong>Correction:</strong> ${item.corr}</div>` : ``}
+                ${item.gNote ? `<div class="grammar-explain-box">${item.gNote}</div>` : ``}
+              </div>
+            ` : ``}
+          </div>
+        `;
+      });
+
+      html += `<h3 style="margin:var(--space-lg) 0 var(--space-sm);">Part B: Choose the Correct Answer (Complete Sentences — 10 أسئلة)</h3>`;
+      set.partB.forEach(function(item, idx) {
+        const userAns = appState.examAnswers[setKey + `_B_` + idx];
+        const showAns = appState.quizStudyMode || userAns !== undefined;
+        const isOk = userAns === item.ans;
+        html += `
+          <div class="q-card ${item.isGrammar ? `is-grammar` : ``}">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-xs); margin-bottom:var(--space-xs);">
+              <span class="field-label">Question ${idx + 1}</span>
+              ${item.isGrammar ? `<span class="chip" data-status="alert">سؤال جرامر</span>` : ``}
+            </div>
+            <div class="en" style="font-weight:700; font-size:1.05rem;">${idx + 1}. ${appState.quizStudyMode ? item.full : item.prompt}</div>
+            <div class="q-options">
+              ${item.opts.map(function(opt) {
+                let cls = ``;
+                if (showAns) {
+                  if (opt === item.ans) cls = `correct`;
+                  else if (userAns === opt) cls = `wrong`;
+                }
+                const safeOpt = opt.replace(/'/g, `\\'`);
+                return `<button type="button" class="opt-btn en ${cls}" onclick="answerExam('${setKey}', 'B', ${idx}, '${safeOpt}')">${opt}</button>`;
+              }).join(``)}
+            </div>
+            ${showAns ? `
+              <div class="q-feedback ${userAns === undefined ? `` : (isOk ? `ok` : `err`)}">
+                <div class="en"><strong>Complete Sentence:</strong> ${item.full}</div>
+                <div style="margin-top:0.3rem;">${item.ar}</div>
+                ${item.gNote ? `<div class="grammar-explain-box">${item.gNote}</div>` : ``}
+              </div>
+            ` : ``}
+          </div>
+        `;
+      });
+
+      mount.innerHTML = html;
+    }
+
+    // =========================================================================
+    // GLOBAL SEARCH (Vocab + Passage Qs + Exam Qs)
+    // =========================================================================
+    function handleGlobalSearch(rawQuery) {
+      const q = rawQuery.trim().toLowerCase();
+      const searchTabBtn = document.getElementById(`search-nav-tab`);
+      const qDisp = document.getElementById(`search-query-display`);
+      const mount = document.getElementById(`search-results-mount`);
+
+      if (!q) {
+        if (searchTabBtn) searchTabBtn.classList.add(`hidden`);
+        if (appState.activeTab === `search`) switchMainTab(`home`);
+        return;
+      }
+
+      if (searchTabBtn) searchTabBtn.classList.remove(`hidden`);
+      if (qDisp) qDisp.textContent = rawQuery.trim();
+      switchMainTab(`search`);
+
+      const vocabMatches = [];
+      const questionMatches = [];
+
+      PASSAGES.forEach(function(p, pIdx) {
+        p.vocab.forEach(function(pair) {
+          if (pair[0].toLowerCase().includes(q) || pair[1].toLowerCase().includes(q)) {
+            vocabMatches.push({ src: `Passage ${pIdx + 1}`, en: pair[0], ar: pair[1] });
+          }
+        });
+        p.tf.forEach(function(item) {
+          if (item.q.toLowerCase().includes(q) || item.ar.toLowerCase().includes(q) || item.corr.toLowerCase().includes(q)) {
+            questionMatches.push({ src: `Passage ${pIdx + 1} (T/F)`, en: item.q, ar: item.ar, extra: item.ans ? `TRUE` : `FALSE` });
+          }
+        });
+      });
+
+      [`quiz1`, `quiz2`, `midterm`].forEach(function(setKey) {
+        const set = QUIZZES[setKey];
+        set.partA.forEach(function(item) {
+          if (item.q.toLowerCase().includes(q) || item.ar.toLowerCase().includes(q) || item.gNote.toLowerCase().includes(q)) {
+            questionMatches.push({ src: set.title + ` Part A`, en: item.q, ar: item.ar, extra: item.ans ? `TRUE` : `FALSE` });
+          }
+        });
+        set.partB.forEach(function(item) {
+          if (item.full.toLowerCase().includes(q) || item.ar.toLowerCase().includes(q) || item.gNote.toLowerCase().includes(q)) {
+            questionMatches.push({ src: set.title + ` Part B`, en: item.full, ar: item.ar, extra: item.ans });
+          }
+        });
+      });
+
+      if (!mount) return;
+      if (vocabMatches.length === 0 && questionMatches.length === 0) {
+        mount.innerHTML = `<div class="wash-band">لا توجد نتائج مطابقة للبحث "<bdi>${rawQuery.trim()}</bdi>". جرّب كلمة إنجليزية أو عربية أخرى.</div>`;
+        return;
+      }
+
+      let out = ``;
+      if (vocabMatches.length > 0) {
+        out += `<h3>الكلمات والتعبيرات (${vocabMatches.length})</h3><div class="vocab-grid" style="margin-bottom:var(--space-lg);">`;
+        vocabMatches.forEach(function(m) {
+          const safeEn = m.en.replace(/'/g, `\\'`);
+          out += `
+            <div class="flashcard">
+              <div>
+                <span class="chip" style="margin-bottom:0.35rem;">${m.src}</span>
+                <div class="flashcard-word">${m.en}</div>
+                <div class="flashcard-meaning">${m.ar}</div>
+              </div>
+              <div class="flashcard-actions">
+                <button type="button" class="btn btn-soft btn-sm" onclick="speakText('${safeEn}', 1, this)">🔊 استمع</button>
+              </div>
+            </div>
+          `;
+        });
+        out += `</div>`;
+      }
+      if (questionMatches.length > 0) {
+        out += `<h3>الأسئلة المطابقة (${questionMatches.length})</h3>`;
+        questionMatches.forEach(function(m) {
+          out += `
+            <div class="q-card">
+              <span class="chip" style="margin-bottom:0.35rem;">${m.src} — ${m.extra}</span>
+              <div class="en" style="font-weight:700;">${m.en}</div>
+              <div style="color:var(--on-surface-variant); margin-top:0.25rem;">${m.ar}</div>
+            </div>
+          `;
+        });
+      }
+      mount.innerHTML = out;
+    }
+
+    // =========================================================================
+    // INITIALIZATION
+    // =========================================================================
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign({}, appState, saved);
+          }
+        }
+      } catch (e) {}
+
+      applyTheme(appState.theme || `light`);
+      renderHome();
+      renderPassages();
+      renderGrammar();
+      renderMail();
+      renderQuizzes();
+      switchMainTab(appState.activeTab === `search` ? `home` : (appState.activeTab || `home`));
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
